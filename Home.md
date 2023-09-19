@@ -25,7 +25,3 @@ If you're new to Ultrahand Overlay, here's how to get started:
 Contributions and suggestions from the Ultrahand community are welcome. If you have ideas, improvements, or questions, please don't hesitate to [get in touch](https://gbatemp.net/threads/ultrahand-overlay-the-fully-craft-able-overlay-executor.633560/).
 
 Let's make Ultrahand Overlay even more powerful together!
-
----
-
-*Note: Replace "link-to-your-logo-image.png," "link-to-command-reference," "link-to-package-configurations," and "link-to-contact-page" with the actual URLs or paths to your logo, command reference page, package configurations page, and contact page.*
