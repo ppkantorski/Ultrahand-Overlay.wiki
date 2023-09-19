@@ -1,5 +1,12 @@
 Ultrahand supports the following commands:
 
+## System Commands
+- reboot: Restarts the system.
+  - Usage: `reboot`
+
+- shutdown: Shuts down the system.
+  - Usage: `shutdown`
+
 ## Filesystem Commands:
 - make or mkdir: Creates a directory.
   - Usage: `mkdir <directory_path>`
@@ -41,13 +48,6 @@ Ultrahand supports the following commands:
 
 - hex-by-string: Edits the contents of a file by replacing a specified string data with another.
   - Usage: `hex-by-string <file_path> <string_data_to_replace> <string_data_replacement>`
-
-## System Commands
-- reboot: Restarts the system.
-  - Usage: `reboot`
-
-- shutdown: Shuts down the system.
-  - Usage: `shutdown`
 
 
 Make sure to follow the correct syntax and provide the required arguments for each command.
