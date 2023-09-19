@@ -6,7 +6,7 @@ Ultrahand Overlay is your go-to tool for enhanced file and directory management 
 
 Explore the wealth of information available in this wiki:
 
-- **Command Reference:** A comprehensive list of commands supported by Ultrahand Overlay, each with clear instructions on how to use them effectively.
+- **[Command Reference](https://github.com/ppkantorski/Ultrahand-Overlay/wiki/Command-Reference):** A comprehensive list of commands supported by Ultrahand Overlay, each with clear instructions on how to use them effectively.
 
 - **Package Reference:** Learn how to configure packages, customize settings, and make the most of Ultrahand Overlay's powerful features.
 
