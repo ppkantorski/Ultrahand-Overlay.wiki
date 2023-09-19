@@ -2,7 +2,7 @@ The package config.ini file contains multiple sections, each defining a set of c
 
 Here's an example of the config.ini file:
 ```
-;creator=<YOUR_NAME>
+;creator=CREATOR_NAME
 ;version=1.0.0
 ;about='This is an example package with some basic command testing examples.'
 
