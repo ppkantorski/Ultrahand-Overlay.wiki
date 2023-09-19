@@ -16,7 +16,7 @@ If you're new to Ultrahand Overlay, here's how to get started:
 
 1. For help with understanding the available commands and how to use them, please refer to [Command Reference](https://github.com/ppkantorski/Ultrahand-Overlay/wiki/Command-Reference).
 
-2. For help with formatting your own custom Ultrahand packages, please refer to [Package Configurations](https://github.com/ppkantorski/Ultrahand-Overlay/wiki/Package-Reference) to customize your configurations according to your unique requirements.
+2. For help with formatting your own custom Ultrahand packages, please refer to [Package Configurations](https://github.com/ppkantorski/Ultrahand-Overlay/wiki/Package-Reference).
 
 3. For more complex Ultrahand package examples and implementations, please check out [Examples](https://github.com/ppkantorski/Ultrahand-Overlay/tree/main/examples).
 
