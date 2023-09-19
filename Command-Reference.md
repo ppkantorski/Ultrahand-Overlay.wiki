@@ -54,4 +54,4 @@ Ultrahand currently supports the following commands:
   - Usage: `hex-by-string <file_path> <string_data_to_replace> <string_data_replacement>`
 
 ## Source Commands (details coming soon)
-- For now please refer to the examples for source function implementations.
+- For now please refer to the [examples](https://github.com/ppkantorski/Ultrahand-Overlay/tree/main/examples) for source function implementations.
