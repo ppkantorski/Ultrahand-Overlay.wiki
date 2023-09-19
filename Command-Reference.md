@@ -1,3 +1,7 @@
+Make sure to follow the correct syntax and provide the required arguments for each command.
+
+You can configure these commands in the config.ini file by specifying them under the corresponding options. Make sure to provide the necessary arguments as described for each command.
+
 Ultrahand currently supports the following commands:
 
 ## System Commands
@@ -51,9 +55,3 @@ Ultrahand currently supports the following commands:
 
 ## Source Commands (details coming soon)
 - For now please refer to the examples for source function implementations.
-
-
-
-Make sure to follow the correct syntax and provide the required arguments for each command.
-
-You can configure these commands in the `config.ini` file by specifying them under the corresponding options. Make sure to provide the necessary arguments as described for each command.
