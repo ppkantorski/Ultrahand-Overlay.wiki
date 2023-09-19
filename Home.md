@@ -23,5 +23,3 @@ If you're new to Ultrahand Overlay, here's how to get started:
 ## Contributions
 
 Contributions and suggestions from the Ultrahand community are welcome. If you have ideas, improvements, or questions, please don't hesitate to [get in touch](https://gbatemp.net/threads/ultrahand-overlay-the-fully-craft-able-overlay-executor.633560/).
-
-Let's make Ultrahand Overlay even more powerful together!
