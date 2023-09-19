@@ -1,5 +1,3 @@
-# Command Reference
-
 Ultrahand supports the following commands:
 
 - make or mkdir: Creates a directory.
