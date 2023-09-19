@@ -22,7 +22,7 @@ If you're new to Ultrahand Overlay, here's how to get started:
 
 ## Contributions
 
-We welcome contributions and suggestions from the Ultrahand community. If you have ideas, improvements, or questions, please don't hesitate to [get in touch](link-to-contact-page).
+Contributions and suggestions from the Ultrahand community are welcome. If you have ideas, improvements, or questions, please don't hesitate to [get in touch](link-to-contact-page).
 
 Let's make Ultrahand Overlay even more powerful together!
 
