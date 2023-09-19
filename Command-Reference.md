@@ -54,4 +54,5 @@ Ultrahand currently supports the following commands:
   - Usage: `hex-by-string <file_path> <string_data_to_replace> <string_data_replacement>`
 
 ## Source Commands (details coming soon)
-- For now please refer to the [Easy Installer](https://github.com/ppkantorski/Ultrahand-Overlay/tree/main/examples/Easy%20Installer) package example for information on source function implementations.
+- For information on `json_source` function implementations, please refer to the [Easy Installer](https://github.com/ppkantorski/Ultrahand-Overlay/tree/main/examples/Easy%20Installer) package example.
+- For `source` function toggles, please refer to the [Broomstick](https://github.com/ppkantorski/Ultrahand-Overlay/tree/main/examples/Broomstick) package example.
