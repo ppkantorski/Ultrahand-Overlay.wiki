@@ -1,4 +1,4 @@
-Ultrahand supports the following commands:
+Ultrahand currently supports the following commands:
 
 ## System Commands
 - `reboot`: Restarts the system.
