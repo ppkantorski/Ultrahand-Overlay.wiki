@@ -1,5 +1,6 @@
 Ultrahand supports the following commands:
 
+## Filesystem Commands:
 - make or mkdir: Creates a directory.
   - Usage: `mkdir <directory_path>`
 
@@ -12,12 +13,20 @@ Ultrahand supports the following commands:
 - move or mv: Moves/renames a file/directory to a new location/label.
   - Usage: `move <file_path> <destination_directory_path>`
 
+- download: Downloads files from a specified URL to a local destination.
+  - Usage: `download <file_url> <destination_file_path>`
+
+- unzip: Extracts files from a specified ZIP archive to a local destination.
+  - Usage: `unzip <zip_file_path> <destination_file_path>`
+
+## INI File Commands
 - set-ini-val or set-ini-value: Edits an INI file by updating (or adding) a section with a desired key-value pair.
   - Usage: `set-ini-val <file_to_edit> <desired_section> <desired_key> <desired_value>`
 
 - set-ini-key: Edits an INI file by updating a section with a new key.
   - Usage: `set-ini-key <file_to_edit> <desired_section> <desired_key> <desired_new_key>`
 
+## Hexadecimal Data Editing Commands
 - hex-by-offset: Edits the contents of a file at a specified offset with the provided hexadecimal data.
   - Usage: `hex-by-offset <file_path> <offset> <hex_data>`
 
@@ -33,12 +42,7 @@ Ultrahand supports the following commands:
 - hex-by-string: Edits the contents of a file by replacing a specified string data with another.
   - Usage: `hex-by-string <file_path> <string_data_to_replace> <string_data_replacement>`
 
-- download: Downloads files from a specified URL to a local destination.
-  - Usage: `download <file_url> <destination_file_path>`
-
-- unzip: Extracts files from a specified ZIP archive to a local destination.
-  - Usage: `unzip <zip_file_path> <destination_file_path>`
-
+## System Commands
 - reboot: Restarts the system.
   - Usage: `reboot`
 
