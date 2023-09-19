@@ -30,7 +30,7 @@ Ultrahand currently supports the following commands:
 - `unzip`: Extracts files from a specified ZIP archive to a local destination.
   - Usage: `unzip <zip_file_path> <destination_file_path>`
 
-## INI File Commands
+## INI Commands
 - `set-ini-val` or `set-ini-value`: Edits an INI file by updating (or adding) a section with a desired key-value pair.
   - Usage: `set-ini-val <file_to_edit> <desired_section> <desired_key> <desired_value>`
 
