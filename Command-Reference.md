@@ -11,7 +11,7 @@ Ultrahand currently supports the following commands:
 - `shutdown`: Shuts down the system.
   - Usage: `shutdown`
 
-## Filesystem Commands:
+## Filesystem Commands
 - `make` or `mkdir`: Creates a directory.
   - Usage: `mkdir <directory_path>`
 
