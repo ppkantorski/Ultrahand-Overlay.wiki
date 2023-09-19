@@ -26,7 +26,7 @@ Ultrahand supports the following commands:
 - set-ini-key: Edits an INI file by updating a section with a new key.
   - Usage: `set-ini-key <file_to_edit> <desired_section> <desired_key> <desired_new_key>`
 
-## Hexadecimal Data Editing Commands
+## Hex Editing Commands
 - hex-by-offset: Edits the contents of a file at a specified offset with the provided hexadecimal data.
   - Usage: `hex-by-offset <file_path> <offset> <hex_data>`
 
