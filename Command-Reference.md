@@ -49,6 +49,8 @@ Ultrahand currently supports the following commands:
 - `hex-by-string`: Edits the contents of a file by replacing a specified string data with another.
   - Usage: `hex-by-string <file_path> <string_data_to_replace> <string_data_replacement>`
 
+## Source Commands
+- Documentation coming soon.  For now please refer to the examples for source functions.
 
 Make sure to follow the correct syntax and provide the required arguments for each command.
 
