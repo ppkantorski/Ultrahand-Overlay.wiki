@@ -1,3 +1,5 @@
+## Command Reference
+
 Ultrahand supports the following commands:
 
 - make or mkdir: Creates a directory.
@@ -44,3 +46,8 @@ Ultrahand supports the following commands:
 
 - shutdown: Shuts down the system.
   - Usage: `shutdown`
+
+
+Make sure to follow the correct syntax and provide the required arguments for each command.
+
+You can configure these commands in the `config.ini` file by specifying them under the corresponding options. Make sure to provide the necessary arguments as described for each command.
