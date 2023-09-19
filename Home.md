@@ -18,7 +18,7 @@ If you're new to Ultrahand Overlay, here's how to get started:
 
 2. Dive into [Package Configurations](https://github.com/ppkantorski/Ultrahand-Overlay/wiki/Package-Configurations) to tailor your custom Ultrahand package to your specific needs.
 
-3. Explore the other pages of this wiki to find additional tips, tricks, and best practices. (coming soon)
+3. For more complex Ultrahand package examples and implementations, please checkout [Examples](https://github.com/ppkantorski/Ultrahand-Overlay/tree/main/examples).
 
 ## Contributions
 
