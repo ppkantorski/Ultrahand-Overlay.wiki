@@ -1,0 +1,1 @@
+![b0rd2dEAth4](https://gbatemp.net/data/avatars/l/648/648458.jpg)
