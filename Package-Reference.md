@@ -2,6 +2,10 @@ The package config.ini file contains multiple sections, each defining a set of c
 
 Here's an example of the config.ini file:
 ```
+;creator=<YOUR_NAME>
+;version=<YOUR_VERSION>
+;about='This is an example package with some basic command testing examples.'
+
 [make directories]
 mkdir /switch/.packages/example1/
 mkdir /switch/.packages/example2/
@@ -35,5 +39,6 @@ set-ini-val ​/switch/.packages/hekate_ipl.ini 'Atmosphere' booty true
 ```
 You can add your own sections and commands to customize the actions performed by Ultrahand.
 
-Note: The paths specified in the commands should be relative to the SD card root directory and should end with /.
+Side-note: The paths specified in the commands should be relative to the SD card root directory and should end with /.
 
+For more complex Ultrahand package examples and implementations, please checkout [Examples](https://github.com/ppkantorski/Ultrahand-Overlay/tree/main/examples).
