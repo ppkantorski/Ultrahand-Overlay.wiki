@@ -53,6 +53,24 @@ Ultrahand currently supports the following commands:
 - `hex-by-string`: Edits the contents of a file by replacing a specified string data with another.
   - Usage: `hex-by-string <file_path> <string_data_to_replace> <string_data_replacement>`
 
-## Source Commands (details coming soon)
+## Advanced Commands (more details coming)
+- `*` (Asterisk):
+  - The asterisk * is often used as a wildcard or placeholder, representing a value that will be dynamically filled in during execution. It's commonly used in contexts where specific values are expected, and the actual value will be determined at runtime.
+- `source`:
+  - Source represents a source file or resource that the code interacts with. It's a placeholder for the actual filename or source location. The code likely replaces source with the appropriate file path when executing certain commands.
+- `source_on` and `source_off`:
+  - These indicate conditional execution based on the state of a toggle switch or similar mechanism.
+  - `source_on` implies that a command or action should be executed when a specific source is "on" or enabled.
+  - `source_off` implies that a command or action should be executed when a specific source is "off" or disabled.
+  - Evaluates the state of a toggle or a condition and then selects the appropriate command for execution based on whether the source is on or off.
+- `json_source`:
+    - This command is used to define a JSON data source. It specifies a file path to a JSON file that contains data. This JSON data source is used for various purposes within the code.
+    - The code reads data from the specified JSON file, and based on the context and logic in the code, it may perform actions or operations using this data.
+    - In some cases, it might also accept an additional argument (e.g., jsonKey) to indicate a specific key or property within the JSON data to be used for display or processing.
+    - This command is used to retrieve structured data from JSON files and incorporate it into the program's functionality.
+Here's a breakdown of the usage of json_source:
+- `jsonPath`: The file path to the JSON data source.
+- `jsonKey` (if provided): An optional key within the JSON data for specific data retrieval.
+
 - For information on `json_source` function implementations, please refer to the [Easy Installer](https://github.com/ppkantorski/Ultrahand-Overlay/tree/main/examples/Easy%20Installer) package example.
 - For `source` function toggles, please refer to the [Broomstick](https://github.com/ppkantorski/Ultrahand-Overlay/tree/main/examples/Broomstick) package example.
