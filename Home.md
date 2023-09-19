@@ -1,7 +1,5 @@
 # Welcome to the Ultrahand Overlay Wiki!
 
-![Ultrahand Overlay Logo](link-to-your-logo-image.png)
-
 Ultrahand Overlay is your go-to tool for enhanced file and directory management on your SD card, designed to empower you with greater control over your configurations and data. This wiki is here to help you get started and make the most out of Ultrahand Overlay.
 
 ## Wiki Pages
