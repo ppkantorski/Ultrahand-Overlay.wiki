@@ -50,7 +50,7 @@ Ultrahand currently supports the following commands:
   - Usage: `hex-by-string <file_path> <string_data_to_replace> <string_data_replacement>`
 
 ## Source Commands (details coming soon)
-- For now please refer to the examples for source functions.
+- For now please refer to the examples for source function implementations.
 
 Make sure to follow the correct syntax and provide the required arguments for each command.
 
