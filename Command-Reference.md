@@ -61,6 +61,7 @@ Ultrahand currently supports the following commands:
   - The asterisk * is often used as a wildcard or placeholder, representing a value that will be dynamically filled in during execution. It's commonly used in contexts where specific values are expected, and the actual value will be determined at runtime.
 - `file_source`:
   - Representation of a source file or resource. It's a placeholder for the actual filename or source location. The code replaces source with the appropriate file path when executing certain commands.
+
     Here's a breakdown of the additional variables accessible by use of `file_source`:
     - `file_name`: The name of the individual file.
     - `folder_name`: The name of the parent folder for the file.
