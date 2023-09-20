@@ -67,8 +67,8 @@ Ultrahand currently supports the following commands:
   - `source_off` implies that a command or action should be executed when a specific source is "off" or disabled.
   - Evaluates the state of a toggle or a condition and then selects the appropriate command for execution based on whether the source is on or off.
   - For `source_on` and `source_off` function toggles, please refer to the [Broomstick](https://github.com/ppkantorski/Ultrahand-Overlay/tree/main/examples/Broomstick) package example.
-- `source_list`:
-  - Source list is a way to store variables for dropdown menus within the config.ini. It's used as a placeholder for the individual values within the source list. The code replaces source_list references with the corresponding value.
+- `list_source`:
+  - List source is a way to store variables for dropdown menus within the config.ini. It's used as a placeholder for the individual values within the list source variable. The code replaces source_list references with the corresponding value.
 - `json_source`:
     - This command is used to define a JSON data source. It specifies a file path to a JSON file that contains data. This JSON data source is used for various purposes within the code.
     - The code reads data from the specified JSON file, and based on the context and logic in the code, it may perform actions or operations using this data.
