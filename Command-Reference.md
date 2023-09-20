@@ -38,13 +38,13 @@ Ultrahand currently supports the following commands:
   - Usage: `set-ini-key <file_to_edit> <desired_section> <desired_key> <desired_new_key>`
 
 ## Hex Editing Commands
-- `hex-by-offset`: Edits the contents of a file at a specified offset with the provided hexadecimal data.
+- `hex-by-offset`: Edits the contents of a file at a specified offset with the provided hex data.
   - Usage: `hex-by-offset <file_path> <offset> <hex_data>`
 
-- `hex-by-custom-offset`: Edits the contents of a file at a specified custom pattern offset with the provided hexadecimal data.
+- `hex-by-custom-offset`: Edits the contents of a file at a specified custom pattern offset with the provided hex data.
   - Usage: `hex-by-custom-offset <file_path> <custom_pattern> <offset> <hex_data>`
 
-- `hex-by-swap`: Edits the contents of a file by replacing a specified hexadecimal data with another.
+- `hex-by-swap`: Edits the contents of a file by replacing a specified hex data with another.
   - Usage: `hex-by-swap <file_path> <hex_data_to_replace> <hex_data_replacement>`
   
 - `hex-by-decimal`: Edits the contents of a file by replacing a specified decimal data with another.
