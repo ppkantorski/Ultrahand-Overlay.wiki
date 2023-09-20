@@ -57,7 +57,7 @@ Ultrahand currently supports the following commands:
 - `*` (Asterisk):
   - The asterisk * is often used as a wildcard or placeholder, representing a value that will be dynamically filled in during execution. It's commonly used in contexts where specific values are expected, and the actual value will be determined at runtime.
 - `source`:
-  - Source represents a source file or resource that the code interacts with. It's a placeholder for the actual filename or source location. The code likely replaces source with the appropriate file path when executing certain commands.
+  - Source represents a source file or resource that the code interacts with. It's a placeholder for the actual filename or source location. The code replaces source with the appropriate file path when executing certain commands.
 - `source_on` and `source_off`:
   - These indicate conditional execution based on the state of a toggle switch or similar mechanism.
   - `source_on` implies that a command or action should be executed when a specific source is "on" or enabled.
