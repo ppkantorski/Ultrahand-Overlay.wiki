@@ -56,7 +56,7 @@ Ultrahand currently supports the following commands:
 - `hex-by-string`: Edits the contents of a file by replacing a specified string data with another.
   - Usage: `hex-by-string <file_path> <string_data_to_replace> <string_data_replacement>`
 
-## Advanced Commands (more details coming)
+## Advanced Commands (WIP)
 - `*` (Asterisk):
   - The asterisk * is often used as a wildcard or placeholder, representing a value that will be dynamically filled in during execution. It's commonly used in contexts where specific values are expected, and the actual value will be determined at runtime.
 - `source`:
