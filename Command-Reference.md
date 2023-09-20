@@ -66,7 +66,7 @@ Ultrahand currently supports the following commands:
   - `file_source_on` implies that a command or action should be executed when a specific source is "on" or enabled.
   - `file_source_off` implies that a command or action should be executed when a specific source is "off" or disabled.
   - Evaluates the state of a toggle or a condition and then selects the appropriate command for execution based on whether the source is on or off.
-  - For `source_on` and `source_off` function toggles, please refer to the [Broomstick](https://github.com/ppkantorski/Ultrahand-Overlay/tree/main/examples/Broomstick) package example.
+  - For `file_source_on` and `file_source_off` function toggles, please refer to the [Broomstick](https://github.com/ppkantorski/Ultrahand-Overlay/tree/main/examples/Broomstick) package example.
 - `list_source`:
   - List source is a way to store variables for dropdown menus within the config.ini. It's used as a placeholder for the individual values within the list source variable. The code replaces list_source references with the corresponding value.
 - `json_file_source`:
