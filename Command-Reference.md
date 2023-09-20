@@ -56,12 +56,12 @@ Ultrahand currently supports the following commands:
 - `hex-by-string`: Edits the contents of a file by replacing a specified string data with another.
   - Usage: `hex-by-string <file_path> <string_data_to_replace> <string_data_replacement>`
 
-## Advanced Commands (WIP)
+## Advanced Commands (currently a WIP)
 - `*` (Asterisk):
   - The asterisk * is often used as a wildcard or placeholder, representing a value that will be dynamically filled in during execution. It's commonly used in contexts where specific values are expected, and the actual value will be determined at runtime.
 - `file_source`:
   - Representation of a source file or resource. It's a placeholder for the actual filename or source location. The code replaces source with the appropriate file path when executing certain commands.
-- `file_source_on` and `source_off`:
+- `file_source_on` and `file_source_off`:
   - These indicate conditional execution based on the state of a toggle switch or similar mechanism.
   - `file_source_on` implies that a command or action should be executed when a specific source is "on" or enabled.
   - `file_source_off` implies that a command or action should be executed when a specific source is "off" or disabled.
