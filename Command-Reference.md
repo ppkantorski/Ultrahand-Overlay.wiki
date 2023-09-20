@@ -1,6 +1,6 @@
 Make sure to follow the correct syntax and provide the required arguments for each command.
 
-You can configure these commands in the package.ini file by specifying them under the corresponding options. Make sure to provide the necessary arguments as described for each command.
+You can configure these commands in the `package.ini` file by specifying them under the corresponding options. Make sure to provide the necessary arguments as described for each command.
 
 Ultrahand currently supports the following commands:
 
