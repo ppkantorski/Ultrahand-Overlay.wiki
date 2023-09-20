@@ -42,7 +42,7 @@ Ultrahand currently supports the following commands:
   - Usage: `hex-by-offset <file_path> <offset> <hex_data>`
 
 - `hex-by-custom-offset`: Edits the contents of a file at a specified custom pattern offset with the provided hexadecimal data.
-  - Usage: `hex-by-custom-offset` <file_path> <custom_pattern> <offset> <string_data_replacement>`
+  - Usage: `hex-by-custom-offset <file_path> <custom_pattern> <offset> <string_data_replacement>`
 
 - `hex-by-swap`: Edits the contents of a file by replacing a specified hexadecimal data with another.
   - Usage: `hex-by-swap <file_path> <hex_data_to_replace> <hex_data_replacement>`
