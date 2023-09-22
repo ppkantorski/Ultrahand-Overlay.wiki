@@ -11,20 +11,20 @@ mkdir /switch/.packages/example1/
 mkdir /switch/.packages/example2/
 
 [copy files]
-copy /switch/.packages/config.ini /switch/.packages/example1/
-copy /switch/.packages/config.ini /switch/.packages/example2/
+copy /switch/.packages/package.ini /switch/.packages/example1/
+copy /switch/.packages/package.ini /switch/.packages/example2/
 
 [rename files]
-move /switch/.packages/example1/config.ini /switch/.packages/example1/configX.ini
-move /switch/.packages/example2/config.ini /switch/.packages/example2/configX.ini
+move /switch/.packages/example1/package.ini /switch/.packages/example1/packageX.ini
+move /switch/.packages/example2/package.ini /switch/.packages/example2/packageX.ini
 
 [move directories]
 move /switch/.packages/example1/ /switch/.packages/example3/
 move /switch/.packages/example2/ /switch/.packages/example4/
 
 [delete files]
-delete /switch/.packages/example1/config.ini
-delete /switch/.packages/example2/config.ini
+delete /switch/.packages/example1/package.ini
+delete /switch/.packages/example2/package.ini
 
 [delete directories]
 delete /switch/.packages/example1/
