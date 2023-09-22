@@ -73,7 +73,7 @@ Ultrahand currently supports the following commands:
   - `file_source_off` implies that a command or action should be executed when a specific source is "off" or disabled.
   - Evaluates the state of a toggle or a condition and then selects the appropriate command for execution based on whether the source is on or off.
   - For `file_source_on` and `file_source_off` function toggles, please refer to the [Broomstick](https://github.com/ppkantorski/Ultrahand-Overlay/tree/main/examples/Broomstick) package example.
-- `json_source`:
+- `json_file_source`:
     - This command is used to define a JSON data source. It specifies a file path to a JSON file that contains data. This JSON data source is used for various purposes within the code.
     - The code reads data from the specified JSON file, and based on the context and logic in the code, it may perform actions or operations using this data.
     - In some cases, it might also accept an additional argument (e.g., jsonKey) to indicate a specific key or property within the JSON data to be used for display or processing.
@@ -83,4 +83,4 @@ Ultrahand currently supports the following commands:
     - `jsonPath`: The file path to the JSON data source.
     - `jsonKey`: An optional key within the JSON data for specific data retrieval.
 
-  - For information on `json_source` function implementations, please refer to the [Easy Installer](https://github.com/ppkantorski/Ultrahand-Overlay/tree/main/examples/Easy%20Installer) package example.
+  - For information on `json_file_source` function implementations, please refer to the [Easy Installer](https://github.com/ppkantorski/Ultrahand-Overlay/tree/main/examples/Easy%20Installer) package example.
