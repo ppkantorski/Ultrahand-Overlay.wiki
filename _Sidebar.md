@@ -1,3 +1,3 @@
-[![b0rd2dEAth4](https://cdn.discordapp.com/avatars/212737039316156417/f6a4ed2638a065f208e8e23c339a9200.webp)](https://gbatemp.net/threads/ultrahand-overlay-the-fully-craft-able-overlay-executor.633560/)
+[![b0rd2dEAth4](https://gbatemp.net/data/avatars/l/648/648458.jpg?1696317098)](https://gbatemp.net/threads/ultrahand-overlay-the-fully-craft-able-overlay-executor.633560/)
 
 Notice: v1.3.0+ changes up some of the naming conventions (config.ini to package.ini, etc).  I've been meaning to do this for a while now, so I apologize for any inconveniences this may cause during transition.  These changes may seem unnecessary, but I believe they will provide long term stability to the project and more expanded features over time.  Wiki is currently a WIP.
