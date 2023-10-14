@@ -37,6 +37,8 @@ delete /switch/.packages/example4/
 copy /bootloader/hekate_ipl.ini /switch/.packages/
 set-ini-val /switch/.packages/hekate_ipl.ini 'Atmosphere' fss0 gonnawritesomethingelse
 set-ini-val ​/switch/.packages/hekate_ipl.ini 'Atmosphere' booty true
+
+[Package Info]
 ```
 You can add your own sections and commands to customize the actions performed by Ultrahand.
 
