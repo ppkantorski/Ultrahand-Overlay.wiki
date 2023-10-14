@@ -5,7 +5,7 @@ Here's an example of a `package.ini` file:
 ;creator={CREATOR_NAME}
 ;version=1.0.0
 ;about='This is an example package with some basic command testing examples.'
-;color='white'
+;color=white
 
 [make directories]
 mkdir /switch/.packages/example1/
