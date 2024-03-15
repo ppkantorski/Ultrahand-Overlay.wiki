@@ -1,3 +1,3 @@
-[![b0rd2dEAth4](https://gbatemp.net/data/avatars/l/648/648458.jpg?1696317098)](https://gbatemp.net/threads/ultrahand-overlay-the-fully-craft-able-overlay-executor.633560/)
+[![](https://gbatemp.net/data/avatars/l/648/648458.jpg?1696317098)](https://gbatemp.net/threads/ultrahand-overlay-the-fully-craft-able-overlay-executor.633560/)
 
 Notice: Advancements are faster than my ability to make clear documentation right now.  Once things settle down, I'll work more on this wiki a bit.  Lot's of new packages can be created with the improvements that have been added to v1.3.6.
