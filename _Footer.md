@@ -3,4 +3,4 @@
 
 This project is licensed and distributed under [GPLv2](https://github.com/ppkantorski/Ultrahand-Overlay/blob/main/LICENSE_1) with [CC-BY-4.0](https://github.com/ppkantorski/Ultrahand-Overlay/blob/main/LICENSE_2) material.
 
-Copyright (c) 2023 ppkantorski
+Copyright (c) 2024 ppkantorski
