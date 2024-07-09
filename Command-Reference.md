@@ -75,6 +75,9 @@ Ultrahand currently supports the following commands:
 ## Advanced Commands (currently a WIP)
 - `*` (Asterisk):
   - The asterisk * is often used as a wildcard or placeholder, representing a value that will be dynamically filled in during execution. It's commonly used in contexts where specific values are expected, and the actual value will be determined at runtime.
+- `package_source`:
+  - Package source allows users to forward one Ultrahand package ini from another.  Can help users organize their code as well as chain up longer menus.
+  - Used with `;mode=forwarder`, called `package_source /path/to/forwarder_package.ini`.
 - `list_source`:
   - List source is a way to store variables for dropdown menus within the package.ini. It's used as a placeholder for the individual values within the list source variable. The code replaces list_source references with the corresponding value.
 - `file_source`:
