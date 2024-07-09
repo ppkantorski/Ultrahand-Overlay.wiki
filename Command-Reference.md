@@ -75,7 +75,7 @@ Ultrahand currently supports the following commands:
 - `pchtxt2cheat`: Converts and installs a .pchtxt mod into a cheat.
   - Usage: `pchtxt2cheat <pchtxt_file_path>`
 
-## Source Functions
+## Sourced Placeholder Functions
 - `*` (Asterisk):
   - The asterisk * is often used as a wildcard or placeholder, representing a value that will be dynamically filled in during execution. It's commonly used in contexts where specific values are expected, and the actual value will be determined at runtime.
 - `package_source`:
@@ -105,3 +105,7 @@ Ultrahand currently supports the following commands:
     - `jsonKey`: An optional key within the JSON data for specific data retrieval.
 
   - For information on `json_file_source` function implementations, please refer to the [Easy Installer](https://github.com/ppkantorski/Ultrahand-Overlay/tree/main/examples/Easy%20Installer) package example.
+
+## Placeholder Functions
+
+## Command Modes
