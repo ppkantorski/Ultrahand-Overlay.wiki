@@ -107,5 +107,7 @@ Ultrahand currently supports the following commands:
   - For information on `json_file_source` function implementations, please refer to the [Easy Installer](https://github.com/ppkantorski/Ultrahand-Overlay/tree/main/examples/Easy%20Installer) package example.
 
 ## Placeholder Functions
+- Coming soon.
 
 ## Command Modes
+- Coming soon.
