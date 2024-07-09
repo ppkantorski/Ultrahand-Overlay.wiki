@@ -27,7 +27,7 @@ Ultrahand currently supports the following commands:
 - `delete` or `del`: Deletes a file or directory.
   - Usage: `delete <file_path>`
 
-- `mirror_delete` or `mirror_del`: Uses the contents of a source directory as for files to remove within the destination path.
+- `mirror_delete` or `mirror_del`: Uses contents of a source directory as for files to remove within the destination path.
   - Usage: `mirror_delete <source_file_path> <destination_file_path>`
 
 - `move` or `mv`: Moves/renames a file/directory to a new location/label.
