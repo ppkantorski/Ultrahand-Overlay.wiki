@@ -40,7 +40,7 @@ Ultrahand currently supports the following commands:
   - Usage: `unzip <zip_file_path> <destination_file_path>`
 
 ## INI Commands
-- `set-ini-val` or `set-ini-value`: Edits an INI file by updating (or adding) a section with a desired key-value pair.
+- `set-ini-val` or `set-ini-value`: Edits/creates an INI file by updating (or adding) a section with a desired key-value pair.
   - Usage: `set-ini-val <file_to_edit> <desired_section> <desired_key> <desired_value>`
 
 - `set-ini-key`: Edits an INI file by updating a section with a new key.
