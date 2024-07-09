@@ -56,6 +56,13 @@ Ultrahand currently supports the following commands:
 - `hex-by-string`: Edits the contents of a file by replacing a specified string data with another.
   - Usage: `hex-by-string <file_path> <string_data_to_replace> <string_data_replacement>`
 
+## Mod Commands
+- `pchtxt2ips`: Converts a .pchtxt mod into a .ips.
+  - Usage: `pchtxt2ips <pchtxt_file_path> <output_file_path>`
+
+- `pchtxt2cheat`: Converts and installs a .pchtxt mod into a cheat.
+  - Usage: `pchtxt2cheat <pchtxt_file_path>`
+
 ## Advanced Commands (currently a WIP)
 - `*` (Asterisk):
   - The asterisk * is often used as a wildcard or placeholder, representing a value that will be dynamically filled in during execution. It's commonly used in contexts where specific values are expected, and the actual value will be determined at runtime.
