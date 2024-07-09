@@ -75,7 +75,7 @@ Ultrahand currently supports the following commands:
 - `pchtxt2cheat`: Converts and installs a .pchtxt mod into a cheat.
   - Usage: `pchtxt2cheat <pchtxt_file_path>`
 
-## Advanced Commands (currently a WIP)
+## Source Functions
 - `*` (Asterisk):
   - The asterisk * is often used as a wildcard or placeholder, representing a value that will be dynamically filled in during execution. It's commonly used in contexts where specific values are expected, and the actual value will be determined at runtime.
 - `package_source`:
