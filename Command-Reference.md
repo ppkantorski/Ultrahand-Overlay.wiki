@@ -8,8 +8,11 @@ Ultrahand currently supports the following commands:
 - `reboot`: Restarts the system.
   - Usage: `reboot`
 
-- `shutdown`: Shuts down the system.
-  - Usage: `shutdown`
+- `shutdown`: Shuts down the system or all bluetooth controllers.
+  - Usage: `shutdown` or `shutdown controllers`.
+
+- `backlight`: Modify the current backlight value.
+  - Usage: `backlight on` or `backlight off` or `backlight <PERCENTAGE_INTEGER>`
 
 ## Filesystem Commands
 - `make` or `mkdir`: Creates a directory.
@@ -18,8 +21,14 @@ Ultrahand currently supports the following commands:
 - `copy` or `cp`: Copies a file or diectory.
   - Usage: `copy <source_file_path> <destination_file_path>`
 
+- `mirror_copy` or `mirror_cp`: Mirrors the contents of a directory.
+  - Usage: `mirror_copy <source_file_path> <destination_file_path>`
+
 - `delete` or `del`: Deletes a file or directory.
   - Usage: `delete <file_path>`
+
+- `mirror_delete` or `mirror_del`: Mirrors the contents of a directory as a source for files to remove in the destination path.
+  - Usage: `mirror_delete <source_file_path> <destination_file_path>`
 
 - `move` or `mv`: Moves/renames a file/directory to a new location/label.
   - Usage: `move <file_path> <destination_directory_path>`
