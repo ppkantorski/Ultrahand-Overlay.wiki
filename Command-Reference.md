@@ -83,6 +83,8 @@ Ultrahand currently supports the following commands:
   - Used with `;mode=forwarder`, called `package_source /path/to/forwarder_package.ini`.
 - `list_source`:
   - List source is a way to store variables for dropdown menus within the package.ini. It's used as a placeholder for the individual values within the list source variable. The code replaces list_source references with the corresponding value.
+- `list_file_source`:
+  - Similar to `list_source` but utilizes a text file directory as input with the text file containing each entry separated by newlines.
 - `file_source`:
   - Representation of a source file or resource. It's a placeholder for the actual filename or source location. The code replaces source with the appropriate file path when executing certain commands.
 
