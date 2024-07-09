@@ -5,11 +5,11 @@ You can configure these commands in the `package.ini` file by specifying them un
 Ultrahand currently supports the following commands:
 
 ## System Commands
-- `reboot`: Restarts the system.
-  - Usage: `reboot`
+- `reboot`: Restarts the system. Can also be used to reboot into Hekate ini entries / UMS.
+  - Usage: `reboot` or `reboot ini <NAME_OF_INI_ENTRY>` or `reboot hekate` or `reboot ums`
 
 - `shutdown`: Shuts down the system or all bluetooth controllers.
-  - Usage: `shutdown` or `shutdown controllers`.
+  - Usage: `shutdown` or `shutdown controllers`
 
 - `backlight`: Modify the current backlight value.
   - Usage: `backlight on` or `backlight off` or `backlight <PERCENTAGE_INTEGER>`
@@ -45,6 +45,9 @@ Ultrahand currently supports the following commands:
 
 - `set-ini-key`: Edits an INI file by updating a section with a new key.
   - Usage: `set-ini-key <file_to_edit> <desired_section> <desired_key> <desired_new_key>`
+
+- `remove-ini-section`: Remove a section from an INI file.
+  - Usage: `remove-ini-section <ini_file_path> <section_name>`
 
 ## Hex Editing Commands
 - `hex-by-offset`: Edits the contents of a file at a specified offset with the provided hex data.
