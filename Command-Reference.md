@@ -68,7 +68,7 @@ Ultrahand currently supports the following commands:
 - `hex-by-string`: Edits the contents of a file by replacing a specified string data with another.
   - Usage: `hex-by-string <file_path> <string_data_to_replace> <string_data_replacement>`
 
-## Mod Commands
+## Mod Conversion Commands
 - `pchtxt2ips`: Converts a .pchtxt mod into a .ips.
   - Usage: `pchtxt2ips <pchtxt_file_path> <output_file_path>`
 
@@ -109,7 +109,7 @@ Ultrahand currently supports the following commands:
   - For information on `json_file_source` function implementations, please refer to the [Easy Installer](https://github.com/ppkantorski/Ultrahand-Overlay/tree/main/examples/Easy%20Installer) package example.
 
 ## Placeholder Functions
-- Coming soon.
+- Documentation coming soon.
 
 ## Command Modes
-- Coming soon.
+- Documentation coming soon.
