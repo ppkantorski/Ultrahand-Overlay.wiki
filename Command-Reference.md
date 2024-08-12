@@ -98,6 +98,8 @@ Ultrahand currently supports the following commands:
   - `file_source` in an `off:` section implies that a command or action should be executed when a specific source is "off" or disabled.
   - Evaluates the state of a toggle or a condition and then selects the appropriate command for execution based on whether the source is on or off.
   - For `file_source` function toggles, please refer to the [Broomstick](https://github.com/ppkantorski/Ultrahand-Overlay/tree/main/examples/Broomstick) package example.
+- `ini_file_source`:
+  - Similar to `list_file_source` but utilizes entry names from an ini file for its list value.  It also retains other ini functions similar to `ini_file`.
 - `json_file_source`:
     - This command is used to define a JSON data source. It specifies a file path to a JSON file that contains data. This JSON data source is used for various purposes within the code.
     - The code reads data from the specified JSON file, and based on the context and logic in the code, it may perform actions or operations using this data.
