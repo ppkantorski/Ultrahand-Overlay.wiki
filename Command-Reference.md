@@ -7,7 +7,7 @@ Ultrahand currently supports the following commands:
 ## System Commands
 - `reboot`: Restarts the system. Can also be used to reboot into Hekate / UMS or Hekate ini boot entries by entry name.
   - Usage: `reboot` or `reboot hekate` or `reboot ums` or
-    - `reboot boot <NAME_OF_BOOT_ENTRY>` (hekate_ipl.ini)
+    - `reboot boot <NAME_OF_BOOT_ENTRY>` (for entries within `hekate_ipl.ini`)
     - `reboot ini <NAME_OF_INI_ENTRY>` or `reboot ini <NAME_OF_INI_ENTRY> <DUPLICATE_INDEX>`
 
 - `shutdown`: Shuts down the system or all bluetooth controllers.
