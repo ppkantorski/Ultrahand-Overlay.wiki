@@ -226,4 +226,120 @@ Ultrahand currently supports the following commands:
 
 
 ## Command Modes
-- Documentation coming soon.
+- `;mode=default`
+    - **Description**: The default command mode that executes the command as is, without any special interaction or behavior. Used when no other mode is explicitly required.
+    - **Usage**: When a command is executed in its standard form.
+    - **Example**:
+      ```ini
+      [Reboot]
+      ;mode=default
+      reboot
+      ```
+
+- `;mode=toggle`
+    - **Description**: A toggle command that switches between two states (on/off). The command will execute based on its current state and flip to the other state after execution.
+    - **Usage**: Useful for settings or features that can be enabled/disabled.
+    - **Parameters**:
+      - `toggle?on`: Set the toggle to default to `on`.
+      - `toggle?off`: Set the toggle to default to `off`.
+    - **Example**:
+      ```ini
+      [Backlight]
+      ;mode=toggle?on
+      on:
+      backlight on
+      off:
+      backlight off
+      ```
+
+- `;mode=option`
+    - **Description**: Displays a list of options for the user to choose from. This mode allows the user to pick one of several predefined options.
+    - **Usage**: Useful for commands that need multiple options to be selected from, such as configurations or settings.
+    - **Example**:
+      ```ini
+      [Graphics Settings]
+      ;mode=option
+      list_source '(Low, Medium, High)'
+      ```
+
+- `;mode=trackbar`
+    - **Description**: Creates a standard trackbar (slider) allowing the user to adjust a value between a minimum and maximum range.
+    - **Usage**: For numerical settings like volume, brightness, or performance adjustments.
+    - **Parameters**:
+      - `min_value`: The minimum integer value of the trackbar.
+      - `max_value`: The maximum integer value of the trackbar.
+      - `units`: Display units for the value.
+      - `unlocked`: Optionally allows the trackbar to be unlocked for immediate interaction.
+      - `on_every_tick`: Optionally execute the command at every trackbar tick (off by default).
+    - **Example**:
+      ```ini
+      [Volume]
+      ;mode=trackbar
+      min_value=0
+      max_value=100
+      units=%
+      ```
+
+- `;mode=step_trackbar`
+    - **Description**: Similar to the regular `trackbar`, but with fixed steps between values. Instead of freely adjusting the value, the user moves through predefined intervals.
+    - **Usage**: Useful when you want a slider with distinct steps.
+    - **Parameters**:
+      - `steps`: Defines the number of steps the trackbar will have.
+    - **Example**:
+      ```ini
+      [Brightness]
+      ;mode=step_trackbar
+      min_value=0
+      max_value=5
+      steps=6
+      ```
+
+- `;mode=named_step_trackbar`
+    - **Description**: A step trackbar that uses predefined names for each step. The user selects a step from a list of named options.
+    - **Usage**: Used when specific labels or named steps are required, such as quality settings (Low, Medium, High).
+    - **Parameters**:
+      - `list_source`: The source list of names for each step.
+    - **Example**:
+      ```ini
+      [Performance Mode]
+      ;mode=named_step_trackbar
+      list_source '(Low, Medium, High, Ultra)'
+      ```
+
+- `;mode=slot`
+    - **Description**: Slot mode allows the user to execute commands from a predefined set of options with custom labels and footers.
+    - **Usage**: Used when commands need to be selected from a group, similar to `option`, but with more control over display elements.
+    - **Example**:
+      ```ini
+      [Save Slot]
+      ;mode=slot
+      footer=Select your save slot.
+      ```
+
+- `;mode=forwarder`
+    - **Description**: A forwarder command that points to another package's `.ini` file. The user selects the forwarder and is taken to the forwarded package or executes commands from that package.
+    - **Usage**: Useful for linking commands or packages in a modular fashion.
+    - **Parameters**:
+      - `package_source`: Points to the forwarded package `.ini` file.
+    - **Example**:
+      ```ini
+      [Performance Options]
+      ;mode=forwarder
+      package_source '/switch/.packages/performance_config.ini'
+      ```
+
+- `;mode=table`
+    - **Description**: A table display mode that allows rendering of structured information in a table-like format with rows and columns.
+    - **Usage**: Useful for displaying organized data like system information, device specs, etc.
+    - **Parameters**:
+      - `alignment`: Aligns text within the table columns (`left`, `center`, `right`).
+      - `header`: Draws a header for the table (true/false).
+      - `spacing`: Sets the spacing between rows.
+      - `gap`: Sets the gap after the table.
+    - **Example**:
+      ```ini
+      [System Info]
+      ;mode=table
+      alignment=left
+      header=true
+      ```
