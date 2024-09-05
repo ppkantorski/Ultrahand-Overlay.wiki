@@ -52,23 +52,47 @@ Ultrahand currently supports the following commands:
   - Usage: `remove-ini-section <ini_file_path> <section_name>`
 
 ## Hex Editing Commands
-- `hex-by-offset`: Edits the contents of a file at a specified offset with the provided hex data.
-  - Usage: `hex-by-offset <file_path> <offset> <hex_data>`
+- **hex-by-offset**
+    - **Description**: Edits the contents of a file at a specified offset with the provided hex data.
+    - **Usage**: `hex-by-offset <file_path> <offset> <hex_data>`
 
-- `hex-by-custom-offset`: Edits the contents of a file at a specified custom pattern offset with the provided hex data.
-  - Usage: `hex-by-custom-offset <file_path> <custom_pattern> <offset> <hex_data>`
+- **hex-by-custom-offset**
+    - **Description**: Edits the contents of a file at a specified custom pattern offset with the provided hex data.
+    - **Usage**: `hex-by-custom-offset <file_path> <custom_pattern> <offset> <hex_data>`
 
-- `hex-by-swap`: Edits the contents of a file by replacing a specified hex data with another.
-  - Usage: `hex-by-swap <file_path> <hex_data_to_replace> <hex_data_replacement>`
-  
-- `hex-by-decimal`: Edits the contents of a file by replacing a specified decimal data with another.
-  - Usage: `hex-by-decimal <file_path> <decimal_data_to_replace> <decimal_data_replacement>`
-  
-- `hex-by-rdecimal`: Edits the contents of a file by replacing a specified reverse decimal data with another.
-  - Usage: `hex-by-rdecimal <file_path> <decimal_data_to_replace> <decimal_data_replacement>`
+- **hex-by-custom-decimal-offset**
+    - **Description**: Edits the contents of a file at a specified custom pattern offset with the provided decimal data, which is converted to hex.
+    - **Usage**: `hex-by-custom-decimal-offset <file_path> <custom_pattern> <offset> <decimal_data>`
 
-- `hex-by-string`: Edits the contents of a file by replacing a specified string data with another.
-  - Usage: `hex-by-string <file_path> <string_data_to_replace> <string_data_replacement>`
+- **hex-by-custom-rdecimal-offset**
+    - **Description**: Edits the contents of a file at a specified custom pattern offset with the provided reverse decimal data, which is converted to reversed hex.
+    - **Usage**: `hex-by-custom-rdecimal-offset <file_path> <custom_pattern> <offset> <rdecimal_data>`
+
+- **hex-by-swap**
+    - **Description**: Edits the contents of a file by replacing a specified hex data with another. You can optionally specify an occurrence to replace.
+    - **Usage**: `hex-by-swap <file_path> <hex_data_to_replace> <hex_data_replacement> [occurrence]`
+
+- **hex-by-string**
+    - **Description**: Edits the contents of a file by replacing a specified string data with another. String data is automatically converted to hex.
+    - **Usage**: `hex-by-string <file_path> <string_data_to_replace> <string_data_replacement> [occurrence]`
+
+- **hex-by-decimal**
+    - **Description**: Edits the contents of a file by replacing a specified decimal data with another. Decimal data is converted to hex before replacement.
+    - **Usage**: `hex-by-decimal <file_path> <decimal_data_to_replace> <decimal_data_replacement> [occurrence]`
+
+- **hex-by-rdecimal**
+    - **Description**: Edits the contents of a file by replacing a specified reverse decimal data with another. Decimal data is converted to reversed hex before replacement.
+    - **Usage**: `hex-by-rdecimal <file_path> <decimal_data_to_replace> <decimal_data_replacement> [occurrence]`
+
+- **hex-by-pattern**
+    - **Description**: Edits the contents of a file by replacing data that matches a specific hex pattern.
+    - **Usage**: `hex-by-pattern <file_path> <hex_pattern_to_replace> <hex_data_replacement>`
+
+---
+
+### Notes
+- **Occurrences**: Some functions allow specifying an optional `occurrence` parameter, which defines which instance of the pattern or data will be replaced. If not specified, all occurrences will be replaced.
+- **Hex Conversions**: Functions like `hex-by-decimal` and `hex-by-string` automatically convert decimal and string data to hex format before applying the replacement in the file.
 
 ## Mod Conversion Commands
 - `pchtxt2ips`: Converts a .pchtxt mod into a .ips.
