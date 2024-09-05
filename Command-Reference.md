@@ -112,116 +112,117 @@ Ultrahand currently supports the following commands:
 
   - For information on `json_file_source` function implementations, please refer to the [Easy Installer](https://github.com/ppkantorski/Ultrahand-Overlay/tree/main/examples/Easy%20Installer) package example.
 
+
 ## Placeholder Functions
 
-### `{ram_vendor}`
-- **Description**: Returns the vendor of the device's RAM.
-- **Example**: Displays "Samsung" for a device with Samsung RAM.
+- `{ram_vendor}`
+    - **Description**: Returns the vendor of the device's RAM.
+    - **Example**: Displays "Samsung" for a device with Samsung RAM.
 
-### `{ram_model}`
-- **Description**: Returns the model number of the RAM in the device.
-- **Example**: Displays "M471A1K43BB1-CTD" as the model number.
+- `{ram_model}`
+    - **Description**: Returns the model number of the RAM in the device.
+    - **Example**: Displays "M471A1K43BB1-CTD" as the model number.
 
-### `{ams_version}`
-- **Description**: Returns the Atmosphere version installed on the device.
-- **Example**: Displays "1.7.1" for Atmosphere version 1.7.1.
+- `{ams_version}`
+    - **Description**: Returns the Atmosphere version installed on the device.
+    - **Example**: Displays "1.7.1" for Atmosphere version 1.7.1.
 
-### `{hos_version}`
-- **Description**: Returns the Horizon OS version.
-- **Example**: Displays "18.1.0" for Horizon OS version 18.1.0.
+- `{hos_version}`
+    - **Description**: Returns the Horizon OS version.
+    - **Example**: Displays "18.1.0" for Horizon OS version 18.1.0.
 
-### `{cpu_speedo}`
-- **Description**: Returns the CPU speedo value of the device.
-- **Example**: Displays "1600" for the device's CPU speedo value.
+- `{cpu_speedo}`
+    - **Description**: Returns the CPU speedo value of the device.
+    - **Example**: Displays "1600" for the device's CPU speedo value.
 
-### `{cpu_iddq}`
-- **Description**: Returns the CPU IDDQ value of the device.
-- **Example**: Displays "60" for the device's CPU IDDQ value.
+- `{cpu_iddq}`
+    - **Description**: Returns the CPU IDDQ value of the device.
+    - **Example**: Displays "60" for the device's CPU IDDQ value.
 
-### `{gpu_speedo}`
-- **Description**: Returns the GPU speedo value of the device.
-- **Example**: Displays "1600" for the device's GPU speedo value.
+- `{gpu_speedo}`
+    - **Description**: Returns the GPU speedo value of the device.
+    - **Example**: Displays "1600" for the device's GPU speedo value.
 
-### `{gpu_iddq}`
-- **Description**: Returns the GPU IDDQ value of the device.
-- **Example**: Displays "60" for the device's GPU IDDQ value.
+- `{gpu_iddq}`
+    - **Description**: Returns the GPU IDDQ value of the device.
+    - **Example**: Displays "60" for the device's GPU IDDQ value.
 
-### `{soc_speedo}`
-- **Description**: Returns the SOC speedo value of the device.
-- **Example**: Displays "1600" for the device's SOC speedo value.
+- `{soc_speedo}`
+    - **Description**: Returns the SOC speedo value of the device.
+    - **Example**: Displays "1600" for the device's SOC speedo value.
 
-### `{soc_iddq}`
-- **Description**: Returns the SOC IDDQ value of the device.
-- **Example**: Displays "60" for the device's SOC IDDQ value.
+- `{soc_iddq}`
+    - **Description**: Returns the SOC IDDQ value of the device.
+    - **Example**: Displays "60" for the device's SOC IDDQ value.
 
-### `{slice(<STRING>,<START_INDEX>,<END_INDEX>)}`
-- **Description**: Slices a string based on the provided start and end indices.
-- **Parameters**:
-  - `<STRING>`: The string to be sliced.
-  - `<START_INDEX>`: The starting index of the slice.
-  - `<END_INDEX>`: The ending index of the slice.
-- **Example**: `{slice("Test String", 0, 4)}` returns "Test".
+- `{slice(<STRING>,<START_INDEX>,<END_INDEX>)}`
+    - **Description**: Slices a string based on the provided start and end indices.
+    - **Parameters**:
+      - `<STRING>`: The string to be sliced.
+      - `<START_INDEX>`: The starting index of the slice.
+      - `<END_INDEX>`: The ending index of the slice.
+    - **Example**: `{slice("Test String", 0, 4)}` returns "Test".
 
-### `{decimal_to_hex(<DECIMAL>)}`
-- **Description**: Converts a decimal number to a hexadecimal string.
-- **Parameters**:
-  - `<DECIMAL>`: The decimal number to convert.
-- **Example**: `{decimal_to_hex(255)}` returns "FF".
+- `{decimal_to_hex(<DECIMAL>)}`
+    - **Description**: Converts a decimal number to a hexadecimal string.
+    - **Parameters**:
+      - `<DECIMAL>`: The decimal number to convert.
+    - **Example**: `{decimal_to_hex(255)}` returns "FF".
 
-### `{ascii_to_hex(<ASCII>)}`
-- **Description**: Converts an ASCII string to its hexadecimal representation.
-- **Parameters**:
-  - `<ASCII>`: The ASCII string to convert.
-- **Example**: `{ascii_to_hex("Test")}` returns "54657374".
+- `{ascii_to_hex(<ASCII>)}`
+    - **Description**: Converts an ASCII string to its hexadecimal representation.
+    - **Parameters**:
+      - `<ASCII>`: The ASCII string to convert.
+    - **Example**: `{ascii_to_hex("Test")}` returns "54657374".
 
-### `{hex_to_rhex(<HEX>)}`
-- **Description**: Converts a hexadecimal string to reverse-endian hexadecimal.
-- **Parameters**:
-  - `<HEX>`: The hexadecimal string to convert.
-- **Example**: `{hex_to_rhex("12345678")}` returns "78563412".
+- `{hex_to_rhex(<HEX>)}`
+    - **Description**: Converts a hexadecimal string to reverse-endian hexadecimal.
+    - **Parameters**:
+      - `<HEX>`: The hexadecimal string to convert.
+    - **Example**: `{hex_to_rhex("12345678")}` returns "78563412".
 
-### `{hex_to_decimal(<HEX>)}`
-- **Description**: Converts a hexadecimal string to its decimal representation.
-- **Parameters**:
-  - `<HEX>`: The hexadecimal string to convert.
-- **Example**: `{hex_to_decimal("FF")}` returns "255".
+- `{hex_to_decimal(<HEX>)}`
+    - **Description**: Converts a hexadecimal string to its decimal representation.
+    - **Parameters**:
+      - `<HEX>`: The hexadecimal string to convert.
+    - **Example**: `{hex_to_decimal("FF")}` returns "255".
 
-### `{split(<STRING>,<PATTERN>,<INDEX>)}`
-- **Description**: Splits a string based on a pattern and returns a specific portion.
-- **Parameters**:
-  - `<STRING>`: The string to split.
-  - `<PATTERN>`: The pattern used to split the string.
-  - `<INDEX>`: The index of the split portion to return.
-- **Example**: `{split("Test - String", " - ", 0)}` returns "Test".
+- `{split(<STRING>,<PATTERN>,<INDEX>)}`
+    - **Description**: Splits a string based on a pattern and returns a specific portion.
+    - **Parameters**:
+      - `<STRING>`: The string to split.
+      - `<PATTERN>`: The pattern used to split the string.
+      - `<INDEX>`: The index of the split portion to return.
+    - **Example**: `{split("Test - String", " - ", 0)}` returns "Test".
 
-### `{value}`
-- **Description**: Returns the current value of a trackbar or slider.
-- **Example**: Used in trackbars to display the current selected value.
+- `{value}`
+    - **Description**: Returns the current value of a trackbar or slider.
+    - **Example**: Used in trackbars to display the current selected value.
 
-### `{index}`
-- **Description**: Returns the current index of a selection or list.
-- **Example**: Used to indicate the position of an item in a list or dropdown.
+- `{index}`
+    - **Description**: Returns the current index of a selection or list.
+    - **Example**: Used to indicate the position of an item in a list or dropdown.
 
 ---
 
-### `{list_source(<INDEX>)}`
-- **Description**: Fetches an item from a list defined earlier using `list_source`.
-- **Parameters**:
-  - `<INDEX>`: Index of the item in the list.
-- **Example**: `{list_source(0)}` fetches the first item in the list.
+- `{list_source(<INDEX>)}`
+    - **Description**: Fetches an item from a list defined earlier using `list_source`.
+    - **Parameters**:
+      - `<INDEX>`: Index of the item in the list.
+    - **Example**: `{list_source(0)}` fetches the first item in the list.
 
-### `{json_source(<KEY>)}`
-- **Description**: Fetches a value from a JSON source based on the provided key.
-- **Parameters**:
-  - `<KEY>`: The key to look up in the JSON object.
-- **Example**: `{json_source("title")}` fetches the value associated with the "title" key in a JSON object.
+- `{json_source(<KEY>)}`
+    - **Description**: Fetches a value from a JSON source based on the provided key.
+    - **Parameters**:
+      - `<KEY>`: The key to look up in the JSON object.
+    - **Example**: `{json_source("title")}` fetches the value associated with the "title" key in a JSON object.
 
-### `{ini_file(<SECTION>, <KEY>)}`
-- **Description**: Returns the value of a key in a specific section of an INI file.
-- **Parameters**:
-  - `<SECTION>`: The section in the INI file.
-  - `<KEY>`: The key within the section.
-- **Example**: `{ini_file("Settings", "Language")}` returns the value for the "Language" key under the "Settings" section.
+- `{ini_file(<SECTION>, <KEY>)}`
+    - **Description**: Returns the value of a key in a specific section of an INI file.
+    - **Parameters**:
+      - `<SECTION>`: The section in the INI file.
+      - `<KEY>`: The key within the section.
+    - **Example**: `{ini_file("Settings", "Language")}` returns the value for the "Language" key under the "Settings" section.
 
 
 ## Command Modes
