@@ -124,35 +124,35 @@ Ultrahand currently supports the following commands:
 
 ### `{ams_version}`
 - **Description**: Returns the Atmosphere version installed on the device.
-- **Example**: Displays "1.4.0" for Atmosphere version 1.4.0.
+- **Example**: Displays "1.7.1" for Atmosphere version 1.7.1.
 
 ### `{hos_version}`
 - **Description**: Returns the Horizon OS version.
-- **Example**: Displays "17.0.0" for Horizon OS version 17.0.0.
+- **Example**: Displays "18.1.0" for Horizon OS version 18.1.0.
 
 ### `{cpu_speedo}`
 - **Description**: Returns the CPU speedo value of the device.
-- **Example**: Displays "0x1F" for the device's CPU speedo value.
+- **Example**: Displays "1600" for the device's CPU speedo value.
 
 ### `{cpu_iddq}`
 - **Description**: Returns the CPU IDDQ value of the device.
-- **Example**: Displays "0x03" for the device's CPU IDDQ value.
+- **Example**: Displays "60" for the device's CPU IDDQ value.
 
 ### `{gpu_speedo}`
 - **Description**: Returns the GPU speedo value of the device.
-- **Example**: Displays "0x2A" for the device's GPU speedo value.
+- **Example**: Displays "1600" for the device's GPU speedo value.
 
 ### `{gpu_iddq}`
 - **Description**: Returns the GPU IDDQ value of the device.
-- **Example**: Displays "0x04" for the device's GPU IDDQ value.
+- **Example**: Displays "60" for the device's GPU IDDQ value.
 
 ### `{soc_speedo}`
 - **Description**: Returns the SOC speedo value of the device.
-- **Example**: Displays "0x10" for the device's SOC speedo value.
+- **Example**: Displays "1600" for the device's SOC speedo value.
 
 ### `{soc_iddq}`
 - **Description**: Returns the SOC IDDQ value of the device.
-- **Example**: Displays "0x05" for the device's SOC IDDQ value.
+- **Example**: Displays "60" for the device's SOC IDDQ value.
 
 ### `{slice(<STRING>,<START_INDEX>,<END_INDEX>)}`
 - **Description**: Slices a string based on the provided start and end indices.
