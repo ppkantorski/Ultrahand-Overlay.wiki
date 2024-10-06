@@ -335,9 +335,10 @@ Ultrahand currently supports the following commands:
     - **Usage**: Used when commands need to be selected from a group, similar to `option`, but with more control over display elements.
     - **Example**:
       ```ini
-      [Save Slot]
+      [*Save Slot]
       ;mode=slot
-      footer=Select your save slot.
+      list_source '(test a, test b, test c)'
+      set_footer list_source(*)
       ```
 
 - `;mode=forwarder`
