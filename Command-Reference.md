@@ -48,6 +48,9 @@ Ultrahand currently supports the following commands:
 - `set-ini-key`: Edits an INI file by updating a section with a new key.
   - Usage: `set-ini-key <file_to_edit> <desired_section> <desired_key> <desired_new_key>`
 
+- `remove-ini-key`: Remove a key value pair from an INI file.
+  - Usage: `remove-ini-key <ini_file_path> <section_name> <desired_key>`
+
 - `remove-ini-section`: Remove a section from an INI file.
   - Usage: `remove-ini-section <ini_file_path> <section_name>`
 
