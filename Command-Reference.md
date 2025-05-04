@@ -9,6 +9,7 @@ Ultrahand currently supports the following commands:
   - Usage: `reboot` or `reboot hekate` or `reboot ums` or
     - `reboot boot <NAME_OF_BOOT_ENTRY>` (for entries within `hekate_ipl.ini`)
     - `reboot ini <NAME_OF_INI_ENTRY>` or `reboot ini <NAME_OF_INI_ENTRY> <DUPLICATE_INDEX>`
+    - `reboot <PATH_TO_PAYLOAD_BINARY>` (for direct booting into payloads)
 
 - `shutdown`: Shuts down the system or all bluetooth controllers.
   - Usage: `shutdown` or `shutdown controllers`
