@@ -285,7 +285,7 @@ Ultrahand currently supports the following commands:
     - **Usage**: Useful for commands that need multiple options to be selected from, such as configurations or settings.
     - **Example**:
       ```ini
-      [Graphics Settings]
+      [*Graphics Settings]
       ;mode=option
       list_source '(Low, Medium, High)'
       ```
