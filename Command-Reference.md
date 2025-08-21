@@ -352,7 +352,7 @@ Ultrahand currently supports the following commands:
       - `package_source`: Points to the forwarded package `.ini` file.
     - **Example**:
       ```ini
-      [Performance Options]
+      [*Performance Options]
       ;mode=forwarder
       package_source '/switch/.packages/performance_config.ini'
       ```
