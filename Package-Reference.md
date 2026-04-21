@@ -1,5 +1,3 @@
-# Package Reference
-
 > **Current as of:** Ultrahand Overlay v2.4.1
 
 This page covers everything needed to create and configure Ultrahand packages: folder layout, header fields, page/tab definitions, boot and exit hooks, language support, and the `config.ini` state file. For a complete list of available commands, see the [Command Reference](https://github.com/ppkantorski/Ultrahand-Overlay/wiki/Command-Reference).
