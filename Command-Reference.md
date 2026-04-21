@@ -1236,7 +1236,7 @@ list_source '(Eco, Normal, Boost, Turbo)'
 ;hold=true
 try:
 download https://example.com/mod.zip /config/mypackage/downloads/
-unzip /config/mypackage/downloads/mod.zip sdmc:/
+unzip /config/mypackage/downloads/mod.zip /
 delete /config/mypackage/downloads/mod.zip
 notify-now "Update installed! Reboot to apply."
 try:
