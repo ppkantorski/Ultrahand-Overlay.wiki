@@ -1,3 +1,5 @@
+# Ultrahand Overlay Wiki
+
 **Ultrahand Overlay** is a fully scriptable overlay menu ecosystem for the Nintendo Switch. Running as a system overlay accessible via hotkey from any game, it provides a powerful INI-based command language for managing files, configurations, and system settings — without ever suspending your game.
 
 Ultrahand is a full drop-in replacement for Tesla Menu, so every existing Tesla overlay (`.ovl`) works without modification.
