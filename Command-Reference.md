@@ -998,7 +998,7 @@ Use `{json_source(<KEY>)}` to retrieve values from the loaded JSON.
 Reads a JSON file as the data source. Optionally filters by a specific key.
 
 ```
-json_file_source <PATH_TO_JSON_FILE> [json_key]
+json_file_source <PATH_TO_JSON_FILE> [JSON_KEY]
 ```
 
 Additional variables available within `json_file_source` contexts:
