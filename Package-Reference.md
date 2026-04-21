@@ -67,8 +67,8 @@ Package headers are `;key=value` directives placed at the top of `package.ini`, 
 | `;about=<TEXT>` | A short description of the package. |
 | `;credits=<TEXT>` | Credits or acknowledgements. |
 | `;color=<VALUE>` | Color for the package title. Accepts named colors (`red`, `green`, `blue`, `yellow`, `orange`, `purple`, `pink`, `white`) or a hex value (e.g. `#a264fa`). |
-| `;show_widget=<true\|false>` | When `true`, renders the system status widget alongside the package header. |
-| `;show_version=<true\|false>` | When `true`, displays the package version in the subtitle instead of the current section name. `false` by default. |
+| `;show_widget=true/false` | When `true`, renders the system status widget alongside the package header. |
+| `;show_version=true/false` | When `true`, displays the package version in the subtitle instead of the current section name. `false` by default. |
 
 **Example:**
 ```ini
@@ -114,11 +114,11 @@ Command headers are placed directly under a `[Section Title]` line, before any c
 |---|---|
 | `;mode=<mode>` | Sets the [command mode](https://github.com/ppkantorski/Ultrahand-Overlay/wiki/Command-Reference#command-modes). |
 | `;footer=<TEXT>` | Pre-defines a default footer label when no saved value exists in `config.ini`. |
-| `;footer_highlight=<true\|false>` | When `true`, draws the footer using the highlight color. |
-| `;mini=<true\|false>` | Renders the list item in reduced-height "mini" mode. |
-| `;selection_mini=<true\|false>` | Renders dropdown/option selection items in mini mode. |
-| `;hold=<true\|false>` | Requires the user to hold **A** for ~3 seconds before executing. Compatible with `default`, `option`, and `slot` modes. |
-| `;progress=<true\|false>` | Shows the in-progress throbber during toggle execution. |
+| `;footer_highlight=true/false` | When `true`, draws the footer using the highlight color. |
+| `;mini=true/false` | Renders the list item in reduced-height "mini" mode. |
+| `;selection_mini=true/false` | Renders dropdown/option selection items in mini mode. |
+| `;hold=true/false` | Requires the user to hold **A** for ~3 seconds before executing. Compatible with `default`, `option`, and `slot` modes. |
+| `;progress=true/false` | Shows the in-progress throbber during toggle execution. |
 | `;grouping=<VALUE>` | Controls how `file_source` results are grouped into section headers. See [Grouping Modes](https://github.com/ppkantorski/Ultrahand-Overlay/wiki/Command-Reference#grouping-modes). |
 
 ### Conditional Visibility
@@ -127,8 +127,8 @@ These headers control whether the list item is rendered at all. They can be comb
 
 | Header | Description |
 |---|---|
-| `;system=erista\|mariko` | Restricts the item to a specific hardware revision. |
-| `;state=handheld\|docked` | Only renders the item in the specified console state. |
+| `;system=erista/mariko` | Restricts the item to a specific hardware revision. |
+| `;state=handheld/docked` | Only renders the item in the specified console state. |
 | `;hos_version=<CONDITION>` | Only renders when HorizonOS satisfies the condition (e.g. `>=18.0.0`). Supports `>=`, `<=`, `>`, `<`. |
 | `;ams_version=<CONDITION>` | Only renders when Atmosphere satisfies the condition. Supports the same operators. |
 
@@ -138,20 +138,20 @@ These headers apply only to `[Section Title]` entries with `;mode=table`.
 
 | Header | Description |
 |---|---|
-| `;alignment=<left\|center\|right>` | Text alignment within the table. |
-| `;background=<true\|false>` | Draws the table background. |
-| `;header_indent=<true\|false>` | Draws a single header indent on the left side. |
+| `;alignment=left/center/right` | Text alignment within the table. |
+| `;background=true/false` | Draws the table background. |
+| `;header_indent=true/false` | Draws a single header indent on the left side. |
 | `;spacing=<INTEGER>` | Row spacing. |
 | `;gap=<INTEGER>` | Gap after the table (alias for `;end_gap=`). |
 | `;start_gap=<INTEGER>` | Gap before the table. |
 | `;end_gap=<INTEGER>` | Gap after the table. |
 | `;offset=<INTEGER>` | Horizontal offset for table content. |
-| `;scrollable=<true\|false>` | Enables scrolling. Must be explicitly set to `true` to enable. |
-| `;top_pivot=<true\|false>` | Makes the top of the table selectable/focusable. |
-| `;bottom_pivot=<true\|false>` | Makes the bottom of the table selectable/focusable. |
+| `;scrollable=true/false` | Enables scrolling. Must be explicitly set to `true` to enable. |
+| `;top_pivot=true/false` | Makes the top of the table selectable/focusable. |
+| `;bottom_pivot=true/false` | Makes the bottom of the table selectable/focusable. |
 | `;wrapping_mode=<none\|char\|word>` | Text wrapping mode for section text. |
-| `;wrapping_indent=<true\|false>` | Draws an indent on wrapped continuation lines. |
-| `;polling=<true\|false>` | When `true`, placeholder values update approximately once per second. |
+| `;wrapping_indent=true/false` | Draws an indent on wrapped continuation lines. |
+| `;polling=true/false` | When `true`, placeholder values update approximately once per second. |
 | `;section_text_color=<COLOR>` | Color for section text. Accepts theme color names or hex values. |
 | `;info_text_color=<COLOR>` | Color for info/value text. |
 
@@ -165,8 +165,8 @@ These headers apply to trackbar-mode entries.
 | `;max_value=<INTEGER>` | Maximum value. |
 | `;steps=<INTEGER>` | Number of discrete steps (for `step_trackbar`). |
 | `;units=<STRING>` | Units label displayed alongside the value (e.g. `%`, `MHz`). |
-| `;unlocked=<true\|false>` | Marks the trackbar as unlocked for immediate interaction. |
-| `;on_every_tick=<true\|false>` | Executes commands on every tick rather than only on release. |
+| `;unlocked=true/false` | Marks the trackbar as unlocked for immediate interaction. |
+| `;on_every_tick=true/false` | Executes commands on every tick rather than only on release. |
 
 ---
 
