@@ -1,1 +1,1 @@
-Notice: Advancements are faster than my ability to make clear documentation right now.  Once things settle down, I'll work more on this wiki a bit.  Lot's of new packages can be created with the improvements that have been added to v1.3.6+.
+Documentation is currently a work-in-progress. For clean examples, look at some of the more well-crafted Ultrahand Packages out there for guidance.
