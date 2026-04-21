@@ -310,7 +310,7 @@ Copies a file or directory. Supports wildcard patterns (`*`).
 
 ```
 copy <source_path> <destination_path>
-copy <source_path> <destination_path> -filter <path_to_filter_txt>
+copy <source_path> <destination_path> -filter <PATH_TO_FILTER_TXT>
 ```
 
 `-filter` accepts a path to a text file containing a newline-separated list of files/folders to exclude from wildcard resolution. Relative paths (`./`, `../`) are supported within filter files.
@@ -321,7 +321,7 @@ Moves or renames a file or directory. Supports wildcard patterns.
 
 ```
 move <source_path> <destination_path>
-move <source_path> <destination_path> -filter <path_to_filter_txt>
+move <source_path> <destination_path> -filter <PATH_TO_FILTER_TXT>
 ```
 
 ### `rename`
@@ -338,7 +338,7 @@ Deletes a file or directory. Supports wildcard patterns.
 
 ```
 delete <file_or_directory_path>
-delete <file_or_directory_path> -filter <path_to_filter_txt>
+delete <file_or_directory_path> -filter <PATH_TO_FILTER_TXT>
 ```
 
 ### `copy`, `move`, `delete` — Wildcard Safety
@@ -732,7 +732,7 @@ back
 Opens an overlay from a package command, optionally passing launch arguments.
 
 ```
-open <path_to_overlay.ovl> [LAUNCH_ARG_1] [LAUNCH_ARG_2] ...
+open <PATH_TO_OVERLAY_FILE> [LAUNCH_ARG_1] [LAUNCH_ARG_2] ...
 ```
 
 ### `exec`
@@ -932,7 +932,7 @@ Use `{list_source(<INDEX>)}` in commands to reference a specific item by zero-ba
 Reads entries from a plain text file (one entry per line).
 
 ```
-list_file_source <path_to_text_file>
+list_file_source <PATH_TO_TEXT_FILE>
 ```
 
 Also compatible with tables, where it renders each line as a row.
@@ -950,7 +950,7 @@ list '(Item 1, Item 2, Item 3)'
 Inline source directive for reading a list from a text file within a command context.
 
 ```
-list_file <path_to_text_file>
+list_file <PATH_TO_TEXT_FILE>
 ```
 
 ### `file_source`
@@ -974,7 +974,7 @@ Additional variables available within `file_source` contexts:
 Inline source directive that excludes specific paths from the results of the enclosing `file_source` resolution.
 
 ```
-filter <path_to_filter_txt>
+filter <PATH_TO_FILTER_TXT>
 ```
 
 ### `ini_file_source`
@@ -982,7 +982,7 @@ filter <path_to_filter_txt>
 Uses section names from an INI file as the list values.
 
 ```
-ini_file_source <path_to_ini_file>
+ini_file_source <PATH_TO_INI_FILE>
 ```
 
 ### `json_source`
@@ -1000,7 +1000,7 @@ Use `{json_source(<KEY>)}` to retrieve values from the loaded JSON.
 Reads a JSON file as the data source. Optionally filters by a specific key.
 
 ```
-json_file_source <path_to_json_file> [json_key]
+json_file_source <PATH_TO_JSON_FILE> [json_key]
 ```
 
 Additional variables available within `json_file_source` contexts:
@@ -1025,7 +1025,7 @@ Use `{json(<KEY>)}` to retrieve values from the loaded JSON.
 Inline source directive for reading JSON data from a file within a command context.
 
 ```
-json_file <path_to_json_file>
+json_file <PATH_TO_JSON_FILE>
 ```
 
 ### `hex_file`
@@ -1033,7 +1033,7 @@ json_file <path_to_json_file>
 Inline source directive for reading and parsing hex data from a binary file.
 
 ```
-hex_file <path_to_file>
+hex_file <PATH_TO_FILE>
 ```
 
 ### `ini_file`
@@ -1041,7 +1041,7 @@ hex_file <path_to_file>
 Reads a value from an INI file, making it available via placeholder.
 
 ```
-ini_file <path_to_ini_file>
+ini_file <PATH_TO_INI_FILE>
 ```
 
 Used as `{ini_file(<SECTION>, <KEY>)}` in commands.
@@ -1051,7 +1051,7 @@ Used as `{ini_file(<SECTION>, <KEY>)}` in commands.
 Forwards execution to another package's INI file. Used with `;mode=forwarder`.
 
 ```
-package_source '<path_to_package.ini>'
+package_source '<PATH_TO_PACKAGE_INI_FILE>'
 ```
 
 ---
