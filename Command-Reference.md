@@ -1,5 +1,3 @@
-# Command Reference
-
 > **Current as of:** Ultrahand Overlay v2.4.1
 
 This page is the complete scripting reference for Ultrahand packages. It covers every command, flow-control construct, command mode, source function, and placeholder variable available to package authors. For package structure, headers, and configuration, see the [Package Reference](https://github.com/ppkantorski/Ultrahand-Overlay/wiki/Package-Reference).
