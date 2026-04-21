@@ -1240,7 +1240,7 @@ try:
 download https://example.com/mod.zip /config/mypackage/downloads/
 unzip /config/mypackage/downloads/mod.zip sdmc:/
 delete /config/mypackage/downloads/mod.zip
-notify-now Update installed! Reboot to apply.
+notify-now "Update installed! Reboot to apply."
 try:
 !path_exists /config/mypackage/downloads/mod.zip
 set-footer Installed ✓
