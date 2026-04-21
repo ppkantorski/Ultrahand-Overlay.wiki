@@ -956,7 +956,7 @@ list_file <PATH_TO_TEXT_FILE>
 Iterates over files matching a wildcard pattern, exposing each matched file as a source value. In `on:` / `off:` toggle sections, evaluates file existence to determine toggle state.
 
 ```
-file_source <wildcard_path_pattern>
+file_source <WILDCARD_PATH_PATTERN>
 ```
 
 Additional variables available within `file_source` contexts:
