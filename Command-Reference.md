@@ -157,8 +157,8 @@ These headers apply to `[Section Title]` entries that render a table (`mode=tabl
 | `;wrapping_mode=<none\|char\|word>` | Enables text wrapping for section text within the table. |
 | `;wrapping_indent=<true\|false>` | Draws an indent on wrapped continuation lines. |
 | `;polling=<true\|false>` | When `true`, placeholder values in the table update approximately once per second. `false` by default. |
-| `;section_text_color=<color>` | Sets the color for section text. Accepts theme color names or hex values. |
-| `;info_text_color=<color>` | Sets the color for info/value text. |
+| `;section_text_color=<COLOR>` | Sets the color for section text. Accepts theme color names or hex values. |
+| `;info_text_color=<COLOR>` | Sets the color for info/value text. |
 
 ### Trackbar Headers
 
