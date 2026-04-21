@@ -566,17 +566,17 @@ hex-by-custom-rdecimal-offset <FILE_PATH> <CUSTOM_PATTERN> <OFFSET> <RDECIMAL_DA
 Replaces one hex pattern with another. Optionally targets a specific occurrence.
 
 ```
-hex-by-swap <FILE_PATH> <hex_to_replace> <hex_replacement> [occurrence]
+hex-by-swap <FILE_PATH> <hex_to_replace> <hex_replacement> [OCCURRENCE]
 ```
 
-If `[occurrence]` is omitted, all instances are replaced.
+If `[OCCURRENCE]` is omitted, all instances are replaced.
 
 ### `hex-by-string`
 
 Replaces a string pattern with another string. Both are auto-converted to hex before editing.
 
 ```
-hex-by-string <FILE_PATH> <string_to_replace> <string_replacement> [occurrence]
+hex-by-string <FILE_PATH> <STRING_TO_REPLACE> <STRING_REPLACEMENT> [OCCURRENCE]
 ```
 
 ### `hex-by-decimal`
@@ -584,17 +584,17 @@ hex-by-string <FILE_PATH> <string_to_replace> <string_replacement> [occurrence]
 Replaces a decimal value with another decimal value. Values are converted to hex before editing.
 
 ```
-hex-by-decimal <FILE_PATH> <decimal_to_replace> <decimal_replacement> [BYTE_GROUP_SIZE] [occurrence]
+hex-by-decimal <FILE_PATH> <DECIMAL_TO_REPLACE> <DECIMAL_REPLACEMENT> [BYTE_GROUP_SIZE] [OCCURRENCE]
 ```
 
-> **Note:** When specifying `[occurrence]`, `BYTE_GROUP_SIZE` must also be provided.
+> **Note:** When specifying `[OCCURRENCE]`, `BYTE_GROUP_SIZE` must also be provided.
 
 ### `hex-by-rdecimal`
 
 Same as `hex-by-decimal` but operates in reverse byte order (little-endian).
 
 ```
-hex-by-rdecimal <FILE_PATH> <decimal_to_replace> <decimal_replacement> [BYTE_GROUP_SIZE] [occurrence]
+hex-by-rdecimal <FILE_PATH> <DECIMAL_TO_REPLACE> <DECIMAL_REPLACEMENT> [BYTE_GROUP_SIZE] [OCCURRENCE]
 ```
 
 ### `hex-by-pattern`
@@ -602,7 +602,7 @@ hex-by-rdecimal <FILE_PATH> <decimal_to_replace> <decimal_replacement> [BYTE_GRO
 Replaces all data matching a hex wildcard pattern with replacement hex data.
 
 ```
-hex-by-pattern <FILE_PATH> <hex_pattern_to_replace> <hex_data_replacement>
+hex-by-pattern <FILE_PATH> <HEX_PATTERN_TO_REPLACE> <HEX_DATA_REPLACEMENT>
 ```
 
 ---
@@ -614,7 +614,7 @@ hex-by-pattern <FILE_PATH> <hex_pattern_to_replace> <hex_data_replacement>
 Converts a `.pchtxt` mod file into an `.ips` patch file. Also creates an empty title ID text file alongside the IPS mod for mod manager compatibility.
 
 ```
-pchtxt2ips <pchtxt_file_path> <output_directory>
+pchtxt2ips <PCHTXT_FILE_PATH> <OUTPUT_DIRECTORY>
 ```
 
 ### `pchtxt2cheat`
@@ -622,10 +622,10 @@ pchtxt2ips <pchtxt_file_path> <output_directory>
 Converts and installs a `.pchtxt` mod as an Atmosphere cheat.
 
 ```
-pchtxt2cheat <SOURCE_PATH> [cheat_name]
+pchtxt2cheat <SOURCE_PATH> [CHEAT_NAME]
 ```
 
-`[cheat_name]` is optional. If omitted, the cheat name is derived from the source file.
+`[CHEAT_NAME]` is optional. If omitted, the cheat name is derived from the source file.
 
 ---
 
