@@ -1,5 +1,3 @@
-# Ultrahand Overlay — Command Reference
-
 > **Current as of:** Ultrahand Overlay v2.4.1
 
 This document is the complete reference for writing Ultrahand packages. It covers every command, command header, source function, placeholder variable, and command mode available to package developers.
@@ -87,13 +85,13 @@ Package headers are `;key=value` directives placed at the top of `package.ini`, 
 
 | Header | Description |
 |---|---|
-| `;title=<text>` | The display name of the package shown on the Packages Menu. |
-| `;display_title=<text>` | An alternative display title used when navigating within the package (overrides `;title=` for the in-package header). |
-| `;version=<text>` | The package version string. Exposed via `{package_version}`. |
-| `;creator=<text>` | The author name. |
-| `;about=<text>` | A short description of the package. |
-| `;credits=<text>` | Credits or acknowledgements. |
-| `;color=<value>` | Color for the package title. Accepts named colors (`red`, `green`, `blue`, `yellow`, `orange`, `purple`, `pink`, `white`) or a hex value (e.g. `#a264fa`). |
+| `;title=<TEXT>` | The display name of the package shown on the Packages Menu. |
+| `;display_title=<TEXT>` | An alternative display title used when navigating within the package (overrides `;title=` for the in-package header). |
+| `;version=<TEXT>` | The package version string. Exposed via `{package_version}`. |
+| `;creator=<TEXT>` | The author name. |
+| `;about=<TEXT>` | A short description of the package. |
+| `;credits=<TEXT>` | Credits or acknowledgements. |
+| `;color=<VALUE>` | Color for the package title. Accepts named colors (`red`, `green`, `blue`, `yellow`, `orange`, `purple`, `pink`, `white`) or a hex value (e.g. `#a264fa`). |
 | `;show_widget=<true\|false>` | When `true`, renders the system widget alongside the package header. |
 | `;show_version=<true\|false>` | When `true`, forces the menu to display the package version in the subtitle instead of the current section name. `false` by default. |
 
@@ -120,13 +118,13 @@ Command headers are placed directly under a `[Section Title]` line and before an
 | Header | Description |
 |---|---|
 | `;mode=<mode>` | Sets the [command mode](#command-modes). |
-| `;footer=<text>` | Pre-defines a default footer label. Used when no footer value yet exists in the package's `config.ini` for this command. |
+| `;footer=<TEXT>` | Pre-defines a default footer label. Used when no footer value yet exists in the package's `config.ini` for this command. |
 | `;footer_highlight=<true\|false>` | When `true`, the footer is drawn using the highlight color. |
 | `;mini=<true\|false>` | Renders the list item in "mini" mode (reduced height). |
 | `;selection_mini=<true\|false>` | Renders dropdown/option selection items in mini mode. |
 | `;hold=<true\|false>` | When `true`, the user must hold **A** for ~3 seconds to execute the command. Compatible with `default`, `option`, and `slot` modes. |
 | `;progress=<true\|false>` | When `true`, shows the in-progress throbber during toggle execution. |
-| `;grouping=<value>` | Controls how `file_source` results are grouped into section headers. See [`;grouping=`](#grouping) under Command Modes. |
+| `;grouping=<VALUE>` | Controls how `file_source` results are grouped into section headers. See [`;grouping=`](#grouping) under Command Modes. |
 
 ### Conditional Visibility
 
@@ -134,7 +132,7 @@ These headers control whether the list item is drawn at all. They can be used in
 
 | Header | Description |
 |---|---|
-| `;system=<value>` | Restricts rendering to a specific system configuration. |
+| `;system=<VALUE>` | Restricts rendering to a specific system configuration. |
 | `;state=<handheld\|docked>` | Only renders the command when the console is in the specified state. |
 | `;hos_version=<version>` | Only renders when HorizonOS version satisfies the condition. Supports `>=`, `<=`, `>`, `<` prefixes directly before the version (e.g. `;hos_version=>=18.0.0`). |
 | `;ams_version=<version>` | Only renders when Atmosphere version satisfies the condition. Supports the same comparison operators as `;hos_version=`. |
@@ -148,11 +146,11 @@ These headers apply to `[Section Title]` entries that render a table (`mode=tabl
 | `;alignment=<left\|center\|right>` | Sets text alignment within the table. |
 | `;background=<true\|false>` | Draws the table background when `true`. |
 | `;header_indent=<true\|false>` | Draws a single header indent on the left side. |
-| `;spacing=<integer>` | Sets the row spacing within the table. |
-| `;gap=<integer>` | Sets the gap after the table. Alias for `;end_gap=`. |
-| `;start_gap=<integer>` | Sets a gap before the table. |
-| `;end_gap=<integer>` | Sets the gap after the table. |
-| `;offset=<integer>` | Sets a horizontal offset for table content. |
+| `;spacing=<INTEGER>` | Sets the row spacing within the table. |
+| `;gap=<INTEGER>` | Sets the gap after the table. Alias for `;end_gap=`. |
+| `;start_gap=<INTEGER>` | Sets a gap before the table. |
+| `;end_gap=<INTEGER>` | Sets the gap after the table. |
+| `;offset=<INTEGER>` | Sets a horizontal offset for table content. |
 | `;scrollable=<true\|false>` | Enables scrolling on the table. `false` by default — must be explicitly set to scroll. |
 | `;top_pivot=<true\|false>` | Makes the top of the table selectable/focusable. |
 | `;bottom_pivot=<true\|false>` | Makes the bottom of the table selectable/focusable. |
@@ -168,10 +166,10 @@ These headers apply to trackbar modes.
 
 | Header | Description |
 |---|---|
-| `;min_value=<int>` | Minimum value. |
-| `;max_value=<int>` | Maximum value. |
-| `;steps=<int>` | Total number of steps (for `step_trackbar`). |
-| `;units=<string>` | Units label displayed alongside the value (e.g. `%`, `MHz`). |
+| `;min_value=<INTEGER>` | Minimum value. |
+| `;max_value=<INTEGER>` | Maximum value. |
+| `;steps=<INTEGER>` | Total number of steps (for `step_trackbar`). |
+| `;units=<STRING>` | Units label displayed alongside the value (e.g. `%`, `MHz`). |
 | `;unlocked=<true\|false>` | Marks the trackbar as unlocked for immediate interaction. |
 | `;on_every_tick=<true\|false>` | Execute commands on every tick rather than only on release. |
 
@@ -301,7 +299,7 @@ set-region <REGION>
 Creates a directory, including all intermediate directories.
 
 ```
-mkdir <directory_path>
+mkdir <DIRECTORY_PATH>
 ```
 
 ### `copy` / `cp`
@@ -309,8 +307,8 @@ mkdir <directory_path>
 Copies a file or directory. Supports wildcard patterns (`*`).
 
 ```
-copy <source_path> <destination_path>
-copy <source_path> <destination_path> -filter <PATH_TO_FILTER_TXT>
+copy <SOURCE_PATH> <DESTINATION_PATH>
+copy <SOURCE_PATH> <DESTINATION_PATH> -filter <PATH_TO_FILTER_TXT>
 ```
 
 `-filter` accepts a path to a text file containing a newline-separated list of files/folders to exclude from wildcard resolution. Relative paths (`./`, `../`) are supported within filter files.
@@ -320,8 +318,8 @@ copy <source_path> <destination_path> -filter <PATH_TO_FILTER_TXT>
 Moves or renames a file or directory. Supports wildcard patterns.
 
 ```
-move <source_path> <destination_path>
-move <source_path> <destination_path> -filter <PATH_TO_FILTER_TXT>
+move <SOURCE_PATH> <DESTINATION_PATH>
+move <SOURCE_PATH> <DESTINATION_PATH> -filter <PATH_TO_FILTER_TXT>
 ```
 
 ### `rename`
@@ -329,7 +327,7 @@ move <source_path> <destination_path> -filter <PATH_TO_FILTER_TXT>
 Alias for `move`. Behaves identically.
 
 ```
-rename <source_path> <destination_path>
+rename <SOURCE_PATH> <DESTINATION_PATH>
 ```
 
 ### `delete` / `del`
@@ -337,8 +335,8 @@ rename <source_path> <destination_path>
 Deletes a file or directory. Supports wildcard patterns.
 
 ```
-delete <file_or_directory_path>
-delete <file_or_directory_path> -filter <PATH_TO_FILTER_TXT>
+delete <FILE_OR_DIRECTORY_PATH>
+delete <FILE_OR_DIRECTORY_PATH> -filter <PATH_TO_FILTER_TXT>
 ```
 
 ### `copy`, `move`, `delete` — Wildcard Safety
@@ -350,8 +348,8 @@ Patterns with multiple consecutive wildcards (e.g. `**`) or patterns that resolv
 Mirrors the contents of a source directory into a destination, copying only the files that exist in the source. The destination path is optional and defaults to `sdmc:/`.
 
 ```
-mirror_copy <source_path>
-mirror_copy <source_path> <destination_path>
+mirror_copy <SOURCE_PATH>
+mirror_copy <SOURCE_PATH> <DESTINATION_PATH>
 ```
 
 ### `mirror_delete` / `mirror_del`
@@ -359,8 +357,8 @@ mirror_copy <source_path> <destination_path>
 Deletes files from the destination that exist in the source directory. The destination path is optional and defaults to `sdmc:/`.
 
 ```
-mirror_delete <source_path>
-mirror_delete <source_path> <destination_path>
+mirror_delete <SOURCE_PATH>
+mirror_delete <SOURCE_PATH> <DESTINATION_PATH>
 ```
 
 ### `download`
@@ -368,7 +366,7 @@ mirror_delete <source_path> <destination_path>
 Downloads a file from a URL to a local destination. Performs a one-time NTP sync to `pool.ntp.org` on the first call after startup to prevent SSL handshake failures caused by time de-synchronization.
 
 ```
-download <file_url> <destination_path>
+download <FILE_URL> <DESTINATION_PATH>
 ```
 
 ### `download-no-retry`
@@ -376,7 +374,7 @@ download <file_url> <destination_path>
 Same as `download` but makes zero retry attempts on failure.
 
 ```
-download-no-retry <file_url> <destination_path>
+download-no-retry <FILE_URL> <DESTINATION_PATH>
 ```
 
 ### `unzip`
@@ -384,7 +382,7 @@ download-no-retry <file_url> <destination_path>
 Extracts a ZIP archive to the specified destination.
 
 ```
-unzip <zip_file_path> <destination_path>
+unzip <zip_file_path> <DESTINATION_PATH>
 ```
 
 ### `touch`
@@ -392,7 +390,7 @@ unzip <zip_file_path> <destination_path>
 Creates an empty file at the specified path if it does not already exist.
 
 ```
-touch <file_path>
+touch <FILE_PATH>
 ```
 
 ### `compare`
@@ -400,17 +398,17 @@ touch <file_path>
 Compares two file lists (or wildcard-resolved path lists) and writes the results — files present in both lists — to an output file.
 
 ```
-compare <path_1> <path_2> <output_path>
+compare <PATH_1> <PATH_2> <OUTPUT_PATH>
 ```
 
-If `<path_1>` contains a wildcard (`*`), wildcard resolution is used for both lists. All three arguments are required.
+If `<PATH_1>` contains a wildcard (`*`), wildcard resolution is used for both lists. All three arguments are required.
 
 ### `flag`
 
 Creates empty text files named after each file/folder matched by the source pattern, placed in the output directory.
 
 ```
-flag <input_path_wildcard_pattern> <output_dir>
+flag <INPUT_PATH_WILDCARD_PATTERN> <OUTPUT_DIRECTORY>
 ```
 
 ### `dot-clean`
@@ -418,7 +416,7 @@ flag <input_path_wildcard_pattern> <output_dir>
 Removes all macOS metadata files (files beginning with `._`) and all `.DS_Store` files from a directory and all of its subdirectories.
 
 ```
-dot-clean <directory_path>
+dot-clean <DIRECTORY_PATH>
 ```
 
 ### `path_exists`
@@ -426,7 +424,7 @@ dot-clean <directory_path>
 Returns command success if the specified path exists, failure otherwise. Intended for use inside `try:` blocks.
 
 ```
-path_exists <path>
+path_exists <PATH>
 ```
 
 ### `!path_exists`
@@ -434,7 +432,7 @@ path_exists <path>
 The inverse of `path_exists` — returns command success if the path does **not** exist.
 
 ```
-!path_exists <path>
+!path_exists <PATH>
 ```
 
 ---
@@ -446,7 +444,7 @@ The inverse of `path_exists` — returns command success if the path does **not*
 Creates or updates a key-value pair within a section of an INI file. Creates the file and/or section if they do not exist.
 
 ```
-set-ini-val <file_path> <section> <key> <value>
+set-ini-val <FILE_PATH> <SECTION> <KEY> <VALUE>
 ```
 
 ### `set-ini-key`
@@ -454,7 +452,7 @@ set-ini-val <file_path> <section> <key> <value>
 Renames a key within a section of an INI file.
 
 ```
-set-ini-key <file_path> <section> <current_key> <new_key>
+set-ini-key <FILE_PATH> <SECTION> <CURRENT_KEY> <NEW_KEY>
 ```
 
 ### `add-ini-section`
@@ -462,7 +460,7 @@ set-ini-key <file_path> <section> <current_key> <new_key>
 Adds a new section to an INI file. Creates the file if it does not exist.
 
 ```
-add-ini-section <file_path> <section>
+add-ini-section <FILE_PATH> <SECTION>
 ```
 
 ### `rename-ini-section`
@@ -470,7 +468,7 @@ add-ini-section <file_path> <section>
 Renames an existing section in an INI file.
 
 ```
-rename-ini-section <file_path> <current_section> <new_section>
+rename-ini-section <FILE_PATH> <CURRENT_SECTION> <NEW_SECTION>
 ```
 
 ### `remove-ini-section`
@@ -478,7 +476,7 @@ rename-ini-section <file_path> <current_section> <new_section>
 Removes an entire section from an INI file.
 
 ```
-remove-ini-section <file_path> <section>
+remove-ini-section <FILE_PATH> <SECTION>
 ```
 
 ### `remove-ini-key`
@@ -486,23 +484,23 @@ remove-ini-section <file_path> <section>
 Removes a key-value pair from a section of an INI file.
 
 ```
-remove-ini-key <file_path> <section> <key>
+remove-ini-key <FILE_PATH> <SECTION> <KEY>
 ```
 
 ### `set-ini-val-matching-key`
 
-In every section of an INI file that contains `<pattern_key>`, sets `<desired_key>` to `<desired_value>`. The `<pattern_key>` slot searches across all sections; an empty string matches all sections.
+In every section of an INI file that contains `<PATTERN_KEY>`, sets `<DESIRED_KEY>` to `<DESIRED_VALUE>`. The `<PATTERN_KEY>` slot searches across all sections; an empty string matches all sections.
 
 ```
-set-ini-val-matching-key <file_path> <pattern_key> <desired_key> <desired_value>
+set-ini-val-matching-key <FILE_PATH> <PATTERN_KEY> <DESIRED_KEY> <DESIRED_VALUE>
 ```
 
 ### `remove-ini-key-matching-key`
 
-In every section of an INI file that contains `<pattern_key>`, removes `<desired_key>`.
+In every section of an INI file that contains `<PATTERN_KEY>`, removes `<DESIRED_KEY>`.
 
 ```
-remove-ini-key-matching-key <file_path> <pattern_key> <desired_key>
+remove-ini-key-matching-key <FILE_PATH> <PATTERN_KEY> <DESIRED_KEY>
 ```
 
 ---
@@ -514,7 +512,7 @@ remove-ini-key-matching-key <file_path> <pattern_key> <desired_key>
 Sets a value in a JSON file by key. Creates the file and/or key if they do not exist.
 
 ```
-set-json-val <json_path> <key> <value>
+set-json-val <json_path> <KEY> <VALUE>
 ```
 
 ### `set-json-key`
@@ -522,7 +520,7 @@ set-json-val <json_path> <key> <value>
 Renames a key in a JSON file.
 
 ```
-set-json-key <json_path> <current_key> <new_key>
+set-json-key <json_path> <CURRENT_KEY> <NEW_KEY>
 ```
 
 ---
@@ -534,7 +532,7 @@ set-json-key <json_path> <current_key> <new_key>
 Writes hex data at an absolute byte offset within a file.
 
 ```
-hex-by-offset <file_path> <offset> <hex_data>
+hex-by-offset <FILE_PATH> <OFFSET> <HEX_DATA>
 ```
 
 ### `hex-by-custom-offset`
@@ -542,7 +540,7 @@ hex-by-offset <file_path> <offset> <hex_data>
 Writes hex data at an offset relative to a custom search pattern within a file. The offset can be a decimal integer or a hex value prefixed with `#`.
 
 ```
-hex-by-custom-offset <file_path> <custom_pattern> <offset> <hex_data>
+hex-by-custom-offset <FILE_PATH> <CUSTOM_PATTERN> <OFFSET> <HEX_DATA>
 ```
 
 ### `hex-by-custom-decimal-offset`
@@ -550,17 +548,17 @@ hex-by-custom-offset <file_path> <custom_pattern> <offset> <hex_data>
 Writes a decimal value (auto-converted to hex) at an offset relative to a custom pattern.
 
 ```
-hex-by-custom-decimal-offset <file_path> <custom_pattern> <offset> <decimal_data> [byte_group_size]
+hex-by-custom-decimal-offset <FILE_PATH> <CUSTOM_PATTERN> <OFFSET> <DECIMAL_DATA> [BYTE_GROUP_SIZE]
 ```
 
-`byte_group_size` defaults to 2 (1 byte) and auto-scales with value magnitude. Set it explicitly when the decimal value is `0`.
+`BYTE_GROUP_SIZE` defaults to 2 (1 byte) and auto-scales with value magnitude. Set it explicitly when the decimal value is `0`.
 
 ### `hex-by-custom-rdecimal-offset`
 
 Same as `hex-by-custom-decimal-offset` but writes the value in reverse byte order (little-endian).
 
 ```
-hex-by-custom-rdecimal-offset <file_path> <custom_pattern> <offset> <rdecimal_data> [byte_group_size]
+hex-by-custom-rdecimal-offset <FILE_PATH> <CUSTOM_PATTERN> <OFFSET> <RDECIMAL_DATA> [BYTE_GROUP_SIZE]
 ```
 
 ### `hex-by-swap`
@@ -568,7 +566,7 @@ hex-by-custom-rdecimal-offset <file_path> <custom_pattern> <offset> <rdecimal_da
 Replaces one hex pattern with another. Optionally targets a specific occurrence.
 
 ```
-hex-by-swap <file_path> <hex_to_replace> <hex_replacement> [occurrence]
+hex-by-swap <FILE_PATH> <hex_to_replace> <hex_replacement> [occurrence]
 ```
 
 If `[occurrence]` is omitted, all instances are replaced.
@@ -578,7 +576,7 @@ If `[occurrence]` is omitted, all instances are replaced.
 Replaces a string pattern with another string. Both are auto-converted to hex before editing.
 
 ```
-hex-by-string <file_path> <string_to_replace> <string_replacement> [occurrence]
+hex-by-string <FILE_PATH> <string_to_replace> <string_replacement> [occurrence]
 ```
 
 ### `hex-by-decimal`
@@ -586,17 +584,17 @@ hex-by-string <file_path> <string_to_replace> <string_replacement> [occurrence]
 Replaces a decimal value with another decimal value. Values are converted to hex before editing.
 
 ```
-hex-by-decimal <file_path> <decimal_to_replace> <decimal_replacement> [byte_group_size] [occurrence]
+hex-by-decimal <FILE_PATH> <decimal_to_replace> <decimal_replacement> [BYTE_GROUP_SIZE] [occurrence]
 ```
 
-> **Note:** When specifying `[occurrence]`, `byte_group_size` must also be provided.
+> **Note:** When specifying `[occurrence]`, `BYTE_GROUP_SIZE` must also be provided.
 
 ### `hex-by-rdecimal`
 
 Same as `hex-by-decimal` but operates in reverse byte order (little-endian).
 
 ```
-hex-by-rdecimal <file_path> <decimal_to_replace> <decimal_replacement> [byte_group_size] [occurrence]
+hex-by-rdecimal <FILE_PATH> <decimal_to_replace> <decimal_replacement> [BYTE_GROUP_SIZE] [occurrence]
 ```
 
 ### `hex-by-pattern`
@@ -604,7 +602,7 @@ hex-by-rdecimal <file_path> <decimal_to_replace> <decimal_replacement> [byte_gro
 Replaces all data matching a hex wildcard pattern with replacement hex data.
 
 ```
-hex-by-pattern <file_path> <hex_pattern_to_replace> <hex_data_replacement>
+hex-by-pattern <FILE_PATH> <hex_pattern_to_replace> <hex_data_replacement>
 ```
 
 ---
@@ -624,7 +622,7 @@ pchtxt2ips <pchtxt_file_path> <output_directory>
 Converts and installs a `.pchtxt` mod as an Atmosphere cheat.
 
 ```
-pchtxt2cheat <source_path> [cheat_name]
+pchtxt2cheat <SOURCE_PATH> [cheat_name]
 ```
 
 `[cheat_name]` is optional. If omitted, the cheat name is derived from the source file.
@@ -693,7 +691,7 @@ Notification icons must be 50×50 px RGBA format and go at: `/config/ultrahand/a
 Sets the footer label for the current command item, writing the value to the package's `config.ini`. If the value contains the word `null`, the command is marked as failed and no change is made.
 
 ```
-set-footer <text>
+set-footer <TEXT>
 ```
 
 ### `refresh`
@@ -990,7 +988,7 @@ ini_file_source <PATH_TO_INI_FILE>
 Inline source directive for defining a JSON object from a literal string within a command context.
 
 ```
-json_source '[{"key":"value"}, ...]' <key>
+json_source '[{"key":"value"}, ...]' <KEY>
 ```
 
 Use `{json_source(<KEY>)}` to retrieve values from the loaded JSON.
