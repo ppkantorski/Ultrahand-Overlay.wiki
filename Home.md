@@ -53,7 +53,7 @@ The complete scripting reference for package authors:
 
 **Packages** are self-contained script bundles stored in `/switch/.packages/<NAME>/`. Each package has a `package.ini` that defines its sections (menu entries) and the commands those entries run.
 
-**Overlays** are `.ovl` binaries stored in `/switch/.overlays/`. Ultrahand can launch, manage, and assign hotkeys to any overlay without modification.
+**Overlays** are `.ovl` binaries stored in `/switch/.overlays/`. Ultrahand can launch, manage, and assign hotkeys to any package or overlay without modification.
 
 **The command language** is a custom INI-based scripting system (UltraScript). Commands are listed one per line under a section header. Ultrahand interprets them sequentially on a background thread, so you can hide the overlay during long operations.
 
