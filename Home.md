@@ -55,7 +55,7 @@ The complete scripting reference for package authors:
 
 **Overlays** are `.ovl` binaries stored in `/switch/.overlays/`. Ultrahand can launch, manage, and assign hotkeys to any overlay without modification.
 
-**The command language** is an INI-based scripting system. Commands are listed one per line under a section header. Ultrahand interprets them sequentially on a background thread, so you can hide the overlay during long operations.
+**The command language** is an INI-based scripting system (UltraScript). Commands are listed one per line under a section header. Ultrahand interprets them sequentially on a background thread, so you can hide the overlay during long operations.
 
 **Placeholder variables** — wrapped in `{...}` — are resolved at runtime and can carry device info, current values, INI/JSON data, math expressions, and more.
 
