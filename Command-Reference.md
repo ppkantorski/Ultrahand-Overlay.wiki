@@ -1,6 +1,6 @@
 > **Current as of:** Ultrahand Overlay v2.6.3
 
-This page covers UltraScript, the command language Ultrahand packages are written in. It lists every command, check and placeholder, and explains how a script actually runs. For package layout, menu sections, command headers, hooks and `config.ini`, see the [Package Reference](https://github.com/ppkantorski/Ultrahand-Overlay/wiki/Package-Reference).
+This page covers **UltraScript**, the command language Ultrahand packages are written in. It lists every command, check and placeholder, and explains how a script actually runs. For package layout, menu sections, command headers, hooks and `config.ini`, see the [Package Reference](https://github.com/ppkantorski/Ultrahand-Overlay/wiki/Package-Reference).
 
 ---
 
