@@ -5,7 +5,7 @@ Ultrahand is an overlay menu for the Nintendo Switch. It opens on top of whateve
 - **Launches overlays.** It replaces Tesla Menu, so existing Tesla `.ovl` overlays work as they are.
 - **Runs packages.** A package is a folder with a `package.ini` written in **UltraScript**, Ultrahand's command language. Each section becomes a menu item: toggles, sliders, lists, tables and buttons. Packages can copy and edit files, download and unzip, patch binaries, change system settings, reboot into hekate entries, and a lot more.
 
-This wiki is mainly for people writing packages. It's current as of **v2.6.2**.
+This wiki is mainly for people writing packages. It's current as of **v2.6.3**.
 
 ---
 
