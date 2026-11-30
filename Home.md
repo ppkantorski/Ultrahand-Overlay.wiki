@@ -1,73 +1,104 @@
 # Ultrahand Overlay Wiki
 
-**Ultrahand Overlay** is a fully scriptable overlay menu ecosystem for the Nintendo Switch. Running as a system overlay accessible via hotkey from any game, it provides a powerful INI-based command language for managing files, configurations, and system settings — without ever suspending your game.
+Ultrahand is an overlay menu for the Nintendo Switch. It opens on top of whatever is running, including games, and does two things:
 
-Ultrahand is a full drop-in replacement for Tesla Menu, so every existing Tesla overlay (`.ovl`) works without modification.
+- **Launches overlays.** It replaces Tesla Menu, so existing Tesla `.ovl` overlays work as they are.
+- **Runs packages.** A package is a folder with a `package.ini` written in **UltraScript**, Ultrahand's command language. Each section becomes a menu item: toggles, sliders, lists, tables and buttons. Packages can copy and edit files, download and unzip, patch binaries, change system settings, reboot into hekate entries, and a lot more.
 
----
-
-## Getting Started
-
-If you are new to Ultrahand, start here:
-
-1. **Install Ultrahand** — Download the latest [`sdout.zip`](https://github.com/ppkantorski/Ultrahand-Overlay/releases/latest/download/sdout.zip) from the Releases page and extract it to the root of your SD card. This is the easiest way to get up and running.
-
-2. **Open the overlay** — Launch any game, then press `ZL+ZR+DDOWN` (or your configured combo) to bring up Ultrahand. You can also swipe inward ~1.5 cm from the left edge of the screen.
-
-3. **Browse overlays and packages** — Use the D-Pad left/right to switch between the Overlays and Packages tabs. Press `A` to launch an overlay or run a package command.
-
-4. **Write your own packages** — Place a `package.ini` file in `/switch/.packages/<YOUR_PACKAGE_NAME>/`. See the [Package Reference](https://github.com/ppkantorski/Ultrahand-Overlay/wiki/Package-Reference) for the full package format.
+This wiki is mainly for people writing packages. It's current as of **v2.6.2**.
 
 ---
 
-## Wiki Pages
+## Pages
 
-### [Package Reference](https://github.com/ppkantorski/Ultrahand-Overlay/wiki/Package-Reference)
+| Page | What's in it |
+|---|---|
+| [Package Reference](https://github.com/ppkantorski/Ultrahand-Overlay/wiki/Package-Reference) | How a package is laid out: headers, how sections become menu items, item modes, selection lists, command headers, saved state, boot and exit hooks, translations, and a full example. |
+| [Command Reference](https://github.com/ppkantorski/Ultrahand-Overlay/wiki/Command-Reference) | The UltraScript language: every command, check and placeholder, and how a script runs: `try:` blocks, `erista:`/`mariko:`, and which commands can fail. |
 
-Everything you need to create and configure Ultrahand packages:
-
-- Package file structure and folder layout
-- Package header fields (title, version, color, etc.)
-- Tab and page definitions
-- Boot and exit hooks (`boot_package.ini`, `exit_package.ini`)
-- Per-package language translations
-- The `config.ini` state file
-- Complete annotated example package
-
-### [Command Reference](https://github.com/ppkantorski/Ultrahand-Overlay/wiki/Command-Reference)
-
-The complete scripting reference for package authors:
-
-- All filesystem commands (copy, move, delete, download, unzip, hex edit, and more)
-- INI and JSON editing commands
-- System commands (reboot, shutdown, volume, backlight)
-- UI and display commands (notify, set-footer, refresh, table, open)
-- Command modes (toggle, trackbar, option, slot, forwarder, table, and more)
-- Flow control (`try:`, `on:`/`off:`, `erista:`/`mariko:`)
-- Source functions (`list_source`, `file_source`, `json_file_source`, etc.)
-- Placeholder variables and symbol glyphs
+New to packages? Read the Package Reference first, then keep the Command Reference open while you write.
 
 ---
 
-## Key Concepts
+## Installing
 
-**Packages** are self-contained script bundles stored in `/switch/.packages/<NAME>/`. Each package has a `package.ini` that defines its sections (menu entries) and the commands those entries run.
+You need a Switch running Atmosphère on firmware 16.0.0 or newer.
 
-**Overlays** are `.ovl` binaries stored in `/switch/.overlays/`. Ultrahand can launch, manage, and assign hotkeys to any package or overlay without modification.
+1. Download [`sdout.zip`](https://github.com/ppkantorski/Ultrahand-Overlay/releases/latest/download/sdout.zip) from the latest release.
+2. Extract it to the root of your SD card. It includes Ultrahand (`/switch/.overlays/ovlmenu.ovl`) and [nx-ovlloader](https://github.com/ppkantorski/nx-ovlloader), which Ultrahand needs to run.
+3. Reboot.
 
-**The command language** is a custom INI-based scripting system (UltraScript). Commands are listed one per line under a section header. Ultrahand interprets them sequentially on a background thread, so you can hide the overlay during long operations.
-
-**Placeholder variables** — wrapped in `{...}` — are resolved at runtime and can carry device info, current values, INI/JSON data, math expressions, and more.
-
----
-
-## Examples and Community Packages
-
-- **[examples](https://github.com/ppkantorski/Ultrahand-Overlay/tree/main/examples)** — Basic package examples included in this repository
-- **[Ultrahand Packages](https://github.com/ppkantorski/Ultrahand-Packages)** — Community-maintained packages
+Installing Ultrahand replaces Tesla Menu if you had it, since both use `ovlmenu.ovl`.
 
 ---
 
-## Contributing
+## Using Ultrahand
 
-Contributions and suggestions from the community are welcome. To report a bug, request a feature, or submit a pull request, visit the [GitHub repository](https://github.com/ppkantorski/Ultrahand-Overlay). You can also reach out on [GBATemp](https://gbatemp.net/threads/ultrahand-overlay-the-fully-craft-able-overlay-executor.633560/).
+Press **ZL + ZR + D-pad Down** to open it. Tesla's default combo also works, and you can change the combo in the settings. With `Swipe to Open` on, you can also swipe in from the edge of the screen.
+
+| Button | What it does |
+|---|---|
+| D-pad left / right | Switch between the Overlays and Packages pages |
+| **A** | Open an overlay or package, or run a command |
+| **B** | Go back |
+| **-** | Show a command's script before running it |
+| **+** | Open Ultrahand's settings (from the main menu) |
+| **X** | Star an overlay or package so it sorts to the top |
+| **Y** | Settings for the overlay or package under the cursor (launch combo, priority, hooks and so on) |
+
+While a command is running, **X** hides the overlay and the command keeps going in the background.
+
+---
+
+## Your First Package
+
+Create `/switch/.packages/Hello/package.ini`:
+
+```ini
+;title=Hello
+;version=1.0.0
+;creator=You
+
+[Tools]
+[Make a Test Folder]
+mkdir /hello_test/
+set-footer Done
+
+[Reboot to hekate]
+;hold=true
+reboot hekate
+```
+
+Open Ultrahand, go to Packages, and open **Hello**. `Tools` shows up as a header with two items under it. The reboot item has to be held, so it can't be triggered by accident.
+
+From there, the [Package Reference](https://github.com/ppkantorski/Ultrahand-Overlay/wiki/Package-Reference) covers toggles, sliders, selection lists and tables, and the [Command Reference](https://github.com/ppkantorski/Ultrahand-Overlay/wiki/Command-Reference) lists everything a script can do.
+
+---
+
+## Where Things Live
+
+| Path | What it is |
+|---|---|
+| `/switch/.overlays/` | Overlays (`.ovl`). Ultrahand itself is `ovlmenu.ovl`. |
+| `/switch/.packages/` | Packages, one folder each. |
+| `/switch/.packages/package.ini` | The root package. Its items appear on the Packages page above your packages. |
+| `/config/ultrahand/config.ini` | Ultrahand's settings. |
+| `/config/ultrahand/overlays.ini`, `packages.ini` | Per-overlay and per-package settings (combos, priority, hooks). |
+| `/config/ultrahand/themes/`, `wallpapers/`, `lang/` | Themes, wallpapers and Ultrahand's translations. |
+
+---
+
+## Example Packages
+
+- [examples](https://github.com/ppkantorski/Ultrahand-Overlay/tree/main/examples) in this repository
+- [Ultrahand-Packages](https://github.com/ppkantorski/Ultrahand-Packages) from the community
+
+Reading a real package next to the reference pages is often the quickest way to learn.
+
+---
+
+## Help and Contributing
+
+Found a bug or have an idea? Open an [issue](https://github.com/ppkantorski/Ultrahand-Overlay/issues) or a [pull request](https://github.com/ppkantorski/Ultrahand-Overlay/pulls). You can also find the project on [GBAtemp](https://gbatemp.net/threads/ultrahand-overlay-the-fully-craft-able-overlay-executor.633560/).
+
+If something in this wiki doesn't match what Ultrahand actually does, please open an issue about that too.
