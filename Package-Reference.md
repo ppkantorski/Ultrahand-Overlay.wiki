@@ -1,4 +1,4 @@
-> **Current as of:** Ultrahand Overlay v2.6.2
+> **Current as of:** Ultrahand Overlay v2.6.3
 
 This page explains how an Ultrahand package is put together: the folder, the package file, how sections become menu items, the headers that control each item, hooks, and the files Ultrahand writes for you. For the commands themselves, see the [Command Reference](https://github.com/ppkantorski/Ultrahand-Overlay/wiki/Command-Reference).
 
