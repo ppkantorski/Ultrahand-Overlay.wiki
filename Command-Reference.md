@@ -1,1002 +1,591 @@
-> **Current as of:** Ultrahand Overlay v2.4.1
+> **Current as of:** Ultrahand Overlay v2.6.2
 
-This page is the complete scripting reference for Ultrahand packages. It covers every command, flow-control construct, command mode, source function, and placeholder variable available to package authors. For package structure, headers, and configuration, see the [Package Reference](https://github.com/ppkantorski/Ultrahand-Overlay/wiki/Package-Reference).
-
----
-
-## Table of Contents
-
-1. [Flow Control](#flow-control)
-2. [Filesystem Commands](#filesystem-commands)
-3. [INI Commands](#ini-commands)
-4. [JSON Commands](#json-commands)
-5. [Hex Editing Commands](#hex-editing-commands)
-6. [Mod Conversion Commands](#mod-conversion-commands)
-7. [System Commands](#system-commands)
-8. [UI & Display Commands](#ui--display-commands)
-9. [Command Modes](#command-modes)
-10. [Grouping Modes](#grouping-modes)
-11. [Source Functions](#source-functions)
-12. [Placeholder Variables](#placeholder-variables)
-13. [Symbol Placeholders](#symbol-placeholders)
+This page explains how an Ultrahand package is put together: the folder, the package file, how sections become menu items, the headers that control each item, hooks, and the files Ultrahand writes for you. For the commands themselves, see the [Command Reference](https://github.com/ppkantorski/Ultrahand-Overlay/wiki/Command-Reference).
 
 ---
 
-## Flow Control
+## Contents
 
-### `try:` Block
+1. [Package Folder](#package-folder)
+2. [File Format](#file-format)
+3. [Package Headers](#package-headers)
+4. [How Sections Become Menu Items](#how-sections-become-menu-items)
+5. [Item Modes](#item-modes)
+6. [Selection Lists](#selection-lists)
+7. [Command Headers](#command-headers)
+8. [Footers and Saved State](#footers-and-saved-state)
+9. [Hooks](#hooks)
+10. [The Root Package](#the-root-package)
+11. [Translations](#translations)
+12. [Memory and Buffer Settings](#memory-and-buffer-settings)
+13. [Complete Example](#complete-example)
 
-Begins a conditional block. `commandSuccess` is reset to `true` at the `try:` label. Any command in the block that fails causes all remaining commands in that block to be skipped. A new `try:` label starts a fresh block. The overall command sequence continues regardless of whether a block succeeded or failed.
+---
+
+## Package Folder
+
+Each package is a folder in `/switch/.packages/` with a `package.ini` inside.
+
+```
+/switch/.packages/
+└── MyPackage/
+    ├── package.ini          required: headers and menu
+    ├── config.ini           written by Ultrahand: footers, toggle states, trackbar values
+    ├── boot_package.ini     optional: runs when the package opens, and holds sections for exec
+    ├── exit_package.ini     optional: runs when the package closes
+    ├── log.txt              written when logging is on (see the logging command)
+    └── lang/
+        ├── en.json          optional translations
+        └── ja.json
+```
+
+Inside a script, `./` means the package folder, so `./config.ini` is `/switch/.packages/MyPackage/config.ini`.
+
+---
+
+## File Format
+
+`package.ini` looks like an INI file, but each section is a menu entry and each line under it is an UltraScript command or a header.
+
+- `[Section Name]` must be on its own line, starting in the first column, with nothing after the `]`.
+- Lines starting with `#` in the first column are comments.
+- Lines starting with `;` are headers. Unknown ones are ignored, so `;` can be used for comments inside a section.
+- Lines can be up to 1023 characters.
+- Use single or double quotes around values that contain spaces. See [Line rules](https://github.com/ppkantorski/Ultrahand-Overlay/wiki/Command-Reference#line-rules) for the details.
+
+A minimal package:
 
 ```ini
-[Try Example]
-try:
-copy /source/file.txt /dest/file.txt
-set-footer Copied!
-try:
-!path_exists /source/file.txt
-set-footer Source missing
-```
-
-### `on:` / `off:` Blocks
-
-Used in `;mode=toggle` commands to specify what executes when the toggle turns on or off.
-
-```ini
-[Toggle Example]
-;mode=toggle?on
-on:
-backlight on
-off:
-backlight off
-```
-
-### `erista:` / `mariko:` Blocks
-
-Conditionally executes commands based on the hardware generation of the device. All commands after the label run only on that hardware variant.
-
-```ini
-[Hardware-Specific]
-erista:
-copy /source/erista_file.bin /dest/
-mariko:
-copy /source/mariko_file.bin /dest/
-```
-
----
-
-## Filesystem Commands
-
-### `mkdir` / `make`
-
-Creates a directory, including all intermediate directories.
-
-```
-mkdir <DIRECTORY_PATH>
-```
-
-### `copy` / `cp`
-
-Copies a file or directory. Supports wildcard patterns (`*`).
-
-```
-copy <SOURCE_PATH> <DESTINATION_PATH>
-copy <SOURCE_PATH> <DESTINATION_PATH> -filter <PATH_TO_FILTER_TXT>
-```
-
-`-filter` accepts a path to a text file containing a newline-separated list of files/folders to exclude from wildcard resolution. Relative paths (`./`, `../`) are supported within filter files.
-
-### `move` / `mv`
-
-Moves or renames a file or directory. Supports wildcard patterns.
-
-```
-move <SOURCE_PATH> <DESTINATION_PATH>
-move <SOURCE_PATH> <DESTINATION_PATH> -filter <PATH_TO_FILTER_TXT>
-```
-
-### `rename`
-
-Alias for `move`. Behaves identically.
-
-```
-rename <SOURCE_PATH> <DESTINATION_PATH>
-```
-
-### `delete` / `del`
-
-Deletes a file or directory. Supports wildcard patterns.
-
-```
-delete <FILE_OR_DIRECTORY_PATH>
-delete <FILE_OR_DIRECTORY_PATH> -filter <PATH_TO_FILTER_TXT>
-```
-
-> **Wildcard Safety:** Patterns with multiple consecutive wildcards (e.g. `**`) or patterns resolving to `null*`/`*null` are treated as dangerous and return a failed command without executing.
-
-### `mirror_copy` / `mirror_cp`
-
-Mirrors the contents of a source directory into a destination, copying only the files that exist in the source. The destination defaults to `sdmc:/` if omitted.
-
-```
-mirror_copy <SOURCE_PATH>
-mirror_copy <SOURCE_PATH> <DESTINATION_PATH>
-```
-
-### `mirror_delete` / `mirror_del`
-
-Deletes files from the destination that exist in the source directory. The destination defaults to `sdmc:/` if omitted.
-
-```
-mirror_delete <SOURCE_PATH>
-mirror_delete <SOURCE_PATH> <DESTINATION_PATH>
-```
-
-### `download`
-
-Downloads a file from a URL to a local path. Performs a one-time NTP sync to `pool.ntp.org` on first call after startup to prevent SSL failures from clock desynchronization.
-
-```
-download <FILE_URL> <DESTINATION_PATH>
-```
-
-### `download-no-retry`
-
-Same as `download` but makes zero retry attempts on failure.
-
-```
-download-no-retry <FILE_URL> <DESTINATION_PATH>
-```
-
-### `unzip`
-
-Extracts a ZIP archive to the specified destination, preserving the archive's directory structure.
-
-```
-unzip <ZIP_FILE_PATH> <DESTINATION_PATH>
-```
-
-### `touch`
-
-Creates an empty file at the specified path if it does not already exist.
-
-```
-touch <FILE_PATH>
-```
-
-### `compare`
-
-Compares two file lists (or wildcard-resolved path lists) and writes the results — files present in both — to an output file.
-
-```
-compare <PATH_1> <PATH_2> <OUTPUT_PATH>
-```
-
-### `flag`
-
-Creates empty text files named after each file/folder matched by the source pattern, placed in the output directory.
-
-```
-flag <INPUT_PATH_WILDCARD_PATTERN> <OUTPUT_DIRECTORY>
-```
-
-### `dot-clean`
-
-Removes all macOS metadata files (files beginning with `._`) and all `.DS_Store` files from a directory and all of its subdirectories.
-
-```
-dot-clean <DIRECTORY_PATH>
-```
-
-### `path_exists`
-
-Returns command success if the specified path exists, failure otherwise. Intended for use inside `try:` blocks.
-
-```
-path_exists <PATH>
-```
-
-### `!path_exists`
-
-The inverse of `path_exists` — returns command success if the path does **not** exist.
-
-```
-!path_exists <PATH>
-```
-
----
-
-## INI Commands
-
-### `set-ini-val` / `set-ini-value`
-
-Creates or updates a key-value pair in a section of an INI file. Creates the file and/or section if they do not exist.
-
-```
-set-ini-val <FILE_PATH> <SECTION> <KEY> <VALUE>
-```
-
-### `set-ini-key`
-
-Renames a key within a section.
-
-```
-set-ini-key <FILE_PATH> <SECTION> <CURRENT_KEY> <NEW_KEY>
-```
-
-### `add-ini-section`
-
-Adds a new section to an INI file. Creates the file if it does not exist.
-
-```
-add-ini-section <FILE_PATH> <SECTION>
-```
-
-### `rename-ini-section`
-
-Renames an existing section.
-
-```
-rename-ini-section <FILE_PATH> <CURRENT_SECTION> <NEW_SECTION>
-```
-
-### `remove-ini-section`
-
-Removes an entire section from an INI file.
-
-```
-remove-ini-section <FILE_PATH> <SECTION>
-```
-
-### `remove-ini-key`
-
-Removes a key-value pair from a section.
-
-```
-remove-ini-key <FILE_PATH> <SECTION> <KEY>
-```
-
-### `set-ini-val-matching-key`
-
-In every section that contains `<PATTERN_KEY>`, sets `<DESIRED_KEY>` to `<DESIRED_VALUE>`. An empty `<PATTERN_KEY>` string matches all sections.
-
-```
-set-ini-val-matching-key <FILE_PATH> <PATTERN_KEY> <DESIRED_KEY> <DESIRED_VALUE>
-```
-
-### `remove-ini-key-matching-key`
-
-In every section that contains `<PATTERN_KEY>`, removes `<DESIRED_KEY>`.
-
-```
-remove-ini-key-matching-key <FILE_PATH> <PATTERN_KEY> <DESIRED_KEY>
-```
-
----
-
-## JSON Commands
-
-### `set-json-val` / `set-json-value`
-
-Sets a value in a JSON file by key. Creates the file and/or key if they do not exist.
-
-```
-set-json-val <JSON_PATH> <KEY> <VALUE>
-```
-
-### `set-json-key`
-
-Renames a key in a JSON file.
-
-```
-set-json-key <JSON_PATH> <CURRENT_KEY> <NEW_KEY>
-```
-
----
-
-## Hex Editing Commands
-
-### `hex-by-offset`
-
-Writes hex data at an absolute byte offset within a file.
-
-```
-hex-by-offset <FILE_PATH> <OFFSET> <HEX_DATA>
-```
-
-### `hex-by-custom-offset`
-
-Writes hex data at an offset relative to a custom search pattern. The offset can be a decimal integer or a hex value prefixed with `#`.
-
-```
-hex-by-custom-offset <FILE_PATH> <CUSTOM_PATTERN> <OFFSET> <HEX_DATA>
-```
-
-### `hex-by-custom-decimal-offset`
-
-Writes a decimal value (auto-converted to hex) at an offset relative to a custom pattern.
-
-```
-hex-by-custom-decimal-offset <FILE_PATH> <CUSTOM_PATTERN> <OFFSET> <DECIMAL_DATA> [BYTE_GROUP_SIZE]
-```
-
-`BYTE_GROUP_SIZE` defaults to 2 (1 byte) and auto-scales with value magnitude. Set explicitly when the decimal value is `0`.
-
-### `hex-by-custom-rdecimal-offset`
-
-Same as `hex-by-custom-decimal-offset` but writes in reverse byte order (little-endian).
-
-```
-hex-by-custom-rdecimal-offset <FILE_PATH> <CUSTOM_PATTERN> <OFFSET> <RDECIMAL_DATA> [BYTE_GROUP_SIZE]
-```
-
-### `hex-by-swap`
-
-Replaces one hex pattern with another. Optionally targets a specific occurrence; if omitted, all instances are replaced.
-
-```
-hex-by-swap <FILE_PATH> <HEX_TO_REPLACE> <HEX_REPLACEMENT> [OCCURRENCE]
-```
-
-### `hex-by-string`
-
-Replaces a string pattern with another string. Both are auto-converted to hex before editing.
-
-```
-hex-by-string <FILE_PATH> <STRING_TO_REPLACE> <STRING_REPLACEMENT> [OCCURRENCE]
-```
-
-### `hex-by-decimal`
-
-Replaces a decimal value with another. Values are converted to hex before editing.
-
-```
-hex-by-decimal <FILE_PATH> <DECIMAL_TO_REPLACE> <DECIMAL_REPLACEMENT> [BYTE_GROUP_SIZE] [OCCURRENCE]
-```
-
-> When specifying `[OCCURRENCE]`, `BYTE_GROUP_SIZE` must also be provided.
-
-### `hex-by-rdecimal`
-
-Same as `hex-by-decimal` but operates in reverse byte order (little-endian).
-
-```
-hex-by-rdecimal <FILE_PATH> <DECIMAL_TO_REPLACE> <DECIMAL_REPLACEMENT> [BYTE_GROUP_SIZE] [OCCURRENCE]
-```
-
-### `hex-by-pattern`
-
-Replaces all data matching a hex wildcard pattern with replacement hex data.
-
-```
-hex-by-pattern <FILE_PATH> <HEX_PATTERN_TO_REPLACE> <HEX_DATA_REPLACEMENT>
-```
-
----
-
-## Mod Conversion Commands
-
-### `pchtxt2ips`
-
-Converts a `.pchtxt` mod file into an `.ips` patch binary. Also creates an empty title ID text file alongside the IPS mod for mod manager compatibility.
-
-```
-pchtxt2ips <PCHTXT_FILE_PATH> <OUTPUT_DIRECTORY>
-```
-
-### `pchtxt2cheat`
-
-Converts and installs a `.pchtxt` mod as an Atmosphere cheat, automatically placing it in the correct directory for the running game. The game's title ID must be present in the pchtxt.
-
-```
-pchtxt2cheat <SOURCE_PATH> [CHEAT_NAME]
-```
-
-`[CHEAT_NAME]` is optional. If omitted, the cheat name is derived from the source file.
-
----
-
-## System Commands
-
-### `reboot`
-
-Restarts the system. Supports multiple reboot targets.
-
-```
-reboot
+;title=My Package
+;version=1.0.0
+;creator=YourName
+;about=Toggles a couple of things.
+
+[Reboot to hekate]
 reboot hekate
-reboot UMS
-reboot boot <NAME_OR_INDEX>
-reboot ini <NAME_OR_INDEX>
-reboot <PATH_TO_PAYLOAD_BINARY>
-```
 
-Boot and ini entries reference entries within `hekate_ipl.ini`. `UMS` must be uppercase. `hekate` is case-insensitive.
-
-> **Atmosphere Updater:** When Atmosphere files (`atmosphere/package3`, `atmosphere/stratosphere.romfs`) have been staged for an update with a `.ultra` extension, any `reboot` command automatically triggers the Ultrahand Updater payload (`/config/ultrahand/payloads/ultrahand_updater.bin`) to safely apply the update before rebooting.
-
-### `shutdown`
-
-Shuts down the system or all connected Bluetooth controllers.
-
-```
+[Shutdown]
 shutdown
-shutdown controllers
 ```
 
-### `backlight`
+---
 
-Controls the screen backlight in handheld mode.
+## Package Headers
 
-```
-backlight on
-backlight off
-backlight <PERCENTAGE>
-backlight auto on
-backlight auto off
-```
+Package headers describe the package itself. Put them at the top of `package.ini`. Each value runs to the end of the line or to the next `;`, and surrounding quotes are optional.
 
-`<PERCENTAGE>` is an integer 0–100. `backlight auto on/off` controls the system's auto-brightness feature.
+| Header | Meaning |
+|---|---|
+| `;title=` | Name shown in the Packages list and at the top of the package. Defaults to the folder name. |
+| `;display_title=` | Different name to show inside the package, if you want one. |
+| `;version=` | Version string. Also available as `{package_version}`. |
+| `;creator=` | Author. Several names can be separated with commas. |
+| `;about=` | Short description, shown in Package Info. |
+| `;credits=` | Credits, shown in Package Info. |
+| `;color=` | Title color inside the package: `green`, `red`, `blue`, `yellow`, `orange`, `pink`, `purple`, `white`, or `#RRGGBB` (the `#` is required). |
+| `;show_version=true` | Show the version under the title instead of the current section name. Default `false`. |
+| `;show_widget=true` | Show the clock and status widget inside the package. |
 
-### `volume`
+Users can turn off custom title colors with `In-Package Titles` in `Settings > Widget Settings`, in which case every package uses the theme's color.
 
-Sets the system master volume. Accepts values from `0` to `150`. Values above `100` utilize the bundled audio mastervolume patch for amplification beyond the normal maximum.
+---
 
-```
-volume <PERCENTAGE>
-```
+## How Sections Become Menu Items
 
-**Example — Volume Slider:**
+Ultrahand reads the sections in order and decides what each one is by its name and whether it has any lines under it.
+
+| Section | Has commands? | Becomes |
+|---|---|---|
+| `[Name]` | No | A category header. |
+| `[Package Info]` | No | A table with title, version, creator, about and credits. |
+| `[@Name]` | No | A page tab. The first one is the left page, the second the right page. Switch with left/right on the D-pad. |
+| `[Name]` | Yes | A regular item. Pressing **A** runs it (or opens it, for toggles, trackbars and so on). |
+| `[Name - Text]` | Yes | A regular item named `Name` with `Text` as a fixed footer. |
+| `[*Name]` | No | A submenu. Opening it shows the sections that follow, up to the next empty section. |
+| `[*Name]` | Yes, with a `*_source` line | A selection list (see [Selection Lists](#selection-lists)). |
+| `[*Name]` | Yes, with `;mode=forwarder` | A forwarder to another package file (see [Forwarders](#forwarders)). |
+
+A submenu section may contain `;mini=true` or `;mode=slot` and still count as empty.
+
+Pressing **-** (minus) on any item shows its script without running it.
+
 ```ini
-[Volume Level]
+[@Tools]
+
+[Info]
+[Package Info]
+
+[System]
+[Reboot]
+reboot
+
+[*Advanced]
+[Clear Logs]
+clear log
+[Reset Hex Cache]
+clear hex_sum_cache
+
+[Back to Main List]
+[Shutdown]
+shutdown
+
+[@Mods]
+...
+```
+
+Here `Advanced` opens a submenu holding `Clear Logs` and `Reset Hex Cache`. The empty `[Back to Main List]` ends the submenu and starts a new category on the main page.
+
+---
+
+## Item Modes
+
+Set with `;mode=` on the line under the section name.
+
+### `default`
+
+Runs the script when **A** is pressed. You don't need to write `;mode=default`.
+
+### `toggle`
+
+An ON/OFF switch. Lines after `on:` run when it's switched on, lines after `off:` when it's switched off, and lines before either run in both cases. The new state is saved when the script succeeds; if it fails, the toggle flips back.
+
+```ini
+[DNS MITM]
+;mode=toggle
+;toggle_state_condition=matching_ini_val /atmosphere/config/system_settings.ini atmosphere enable_dns_mitm u8!0x1
+on:
+set-ini-val /atmosphere/config/system_settings.ini atmosphere enable_dns_mitm u8!0x1
+off:
+set-ini-val /atmosphere/config/system_settings.ini atmosphere enable_dns_mitm u8!0x0
+```
+
+Which state a toggle starts in is decided in this order:
+
+1. `;toggle_state_condition=`, if present.
+2. If the `on:` part has a `file_source <PATH>`, whether that path exists.
+3. The state saved in `config.ini` from last time.
+4. The default in the mode, `;mode=toggle?on` or `;mode=toggle?off`.
+
+`toggle_state_condition` is the most reliable choice, because it reads the real state of the system every time the menu is built.
+
+### `option`
+
+Used on a `[*Name]` selection list. The list behaves like a set of radio buttons: the current choice is marked, and the item shows the option symbol as its footer until `set-footer` gives it something else. See [Selection Lists](#selection-lists).
+
+### `slot`
+
+Like `option`. On a `[*Name]` submenu, it makes the submenu show the option symbol instead of the dropdown arrow.
+
+### `trackbar`, `step_trackbar`, `named_step_trackbar`
+
+Sliders. The script runs when the value changes, with `{value}` set to the new value.
+
+```ini
+[Volume]
 ;mode=trackbar
 ;min_value=0
 ;max_value=150
 ;units=%
 ;on_every_tick=true
 volume {value}
+
+[Fan Curve]
+;mode=step_trackbar
+;min_value=20
+;max_value=100
+;steps=5
+set-ini-val ./config/fan.ini fan target {value}
+
+[Profile]
+;mode=named_step_trackbar
+list_source '(Quiet, Balanced, Performance)'
+set-ini-val ./config/profile.ini profile mode {value}
+set-ini-val ./config/profile.ini profile index {index}
 ```
 
-### `set-region`
+- `trackbar` moves through every whole number from min to max.
+- `step_trackbar` moves in `;steps=` evenly spaced steps.
+- `named_step_trackbar` takes its steps from a `list_source` or `list_file_source`. `{value}` is the step label and `{index}` its position from 0. It ignores `;min_value=`, `;max_value=`, `;steps=` and `;units=`.
+- The last value and index are saved in `config.ini` and restored next time.
+- If the script fails, it's retried a few times.
+- With `;on_every_tick=true` the script also runs while the D-pad is held. Without it, it runs on each press and when a hold or touch slide ends.
 
-Sets the system region. Requires a reboot to apply. Case-insensitive.
+### `table`
 
-```
-set-region <REGION>
-```
+Draws a table instead of an item. Each line is a row: a label and a value.
 
-`<REGION>` is one of: `JPN`, `USA`, `EUR`, `AUS`, `HTK`, `CHN`.
-
-### `open`
-
-Opens an overlay from a package command, optionally passing launch arguments.
-
-```
-open <PATH_TO_OVERLAY_FILE> [LAUNCH_ARG_1] [LAUNCH_ARG_2] ...
-```
-
-### `exec`
-
-Executes a named entry from a package INI file on the interpreter thread.
-
-```
-exec <ENTRY_NAME>
-exec <ENTRY_NAME> <PATH_TO_INI_FILE>
+```ini
+[System]
+;mode=table
+;polling=true
+'Atmosphère' = '{ams_version}'
+'Firmware' = '{hos_version}'
+'Game' = '{title_id}'
 ```
 
-When `PATH_TO_INI_FILE` is omitted, commands are pulled from `boot_package.ini` in the current package's folder.
+- A row's first argument is the left column and the second is the right column. Quote them if they contain spaces.
+- Data directives (`ini_file`, `json_file`, `list`, `hex_file` and so on) work as in scripts, so rows can show values from files.
+- `list_file_source <FILE>` adds one row per line of the file.
+- `erista:` and `mariko:` work, so rows can differ by hardware.
+- Lines starting with `;` are skipped, which comments out a row.
+- If a placeholder at the start of a row resolves to nothing, the row shifts so the next value becomes the label.
+- Labels and values pass through the package's translations.
+- `;polling=true` refreshes placeholder values about once a second.
 
-### `exit`
+See [Table headers](#table-headers) for layout options.
 
-Closes Ultrahand. Optionally navigates to the Overlays or Packages menu on next open.
+### `forwarder`
 
+See [Forwarders](#forwarders).
+
+> **Note:** `;mode=text` and `;mode=hold` are accepted but no longer draw anything. Use a table for text, and `;hold=true` for hold-to-run.
+
+---
+
+## Selection Lists
+
+A `[*Name]` section with a source line opens a list of entries. The user picks one, and the script runs with placeholders pointing at that entry.
+
+### Sources
+
+| Source | Entries |
+|---|---|
+| `file_source <PATTERN>` | Files or folders matching a wildcard pattern |
+| `list_source '(a, b, c)'` | Items of an inline list |
+| `list_file_source <FILE>` | Lines of a text file |
+| `ini_file_source <FILE_OR_PATTERN>` | Section names of an INI file. A wildcard pattern reads several files. Several of these lines add up. |
+| `json_source '<JSON>' <KEY>` | The `<KEY>` field of each object in a JSON array |
+| `json_file_source <FILE> <KEY>` | The same, from a file |
+
+For the other sources, only the first one in a section is used. Sources can be built from placeholders, including data directives set on earlier lines, for example `file_source './{ini_file(paths,mods)}/*'`.
+
+Entries whose name starts with `.` are hidden. Lists show up to 400 entries, or all of them with 8 MB or more of overlay memory.
+
+```ini
+[*Install Theme]
+;mode=option
+file_source /themes/*.ini
+copy {file_source} /config/ultrahand/theme.ini
+set-footer {file_name}
+refresh theme
 ```
-exit
-exit overlays
-exit packages
+
+See [Selection placeholders](https://github.com/ppkantorski/Ultrahand-Overlay/wiki/Command-Reference#selection-placeholders) for `{file_source}`, `{file_name}`, `{list_source(*)}` and the rest.
+
+### Filters
+
+`filter <ENTRY_OR_PATTERN>` removes entries from the list. It can be a single path or name, or a wildcard pattern. Use as many filter lines as you need.
+
+```ini
+file_source /atmosphere/contents/*/
+filter /atmosphere/contents/0100000000000008/
+```
+
+### Item names
+
+- With `file_source`, an entry is shown as its file name without the extension. Folders keep their full name.
+- With other sources, an entry written as `Name - Footer` shows `Name` with `Footer` on the right.
+
+### Grouping
+
+`;grouping=` organizes `file_source` lists under headers. It only applies to `file_source`.
+
+| Value | Header | Item | Footer |
+|---|---|---|---|
+| `default` | None | File name | |
+| `split` | Parent folder | File name | |
+| `split2` | Part of the parent folder before ` - ` | Part after ` - ` | File name |
+| `split3` | Part of the file name before ` - ` | Part after ` - ` | |
+| `split4` | Grandparent folder | File name | Parent folder |
+| `split5` | Like `split2` | Like `split2` | None |
+
+```ini
+[*Cheats]
+;grouping=split2
+file_source /switch/.packages/MyPackage/cheats/*/*.txt
+```
+
+With folders named `Zelda - 60 FPS` and `Zelda - No Bloom`, the list gets a `Zelda` header with `60 FPS` and `No Bloom` under it.
+
+### Toggle lists
+
+A selection list can also be a list of toggles. Put one source under `on:` and one under `off:`. Entries from the `on:` source are shown ON, entries from the `off:` source OFF. Switching an entry runs the matching part with that entry's placeholders.
+
+```ini
+[*Enable Mods]
+;mode=toggle
+on:
+file_source ./mods/enabled/*/
+move {file_source} ./mods/disabled/
+off:
+file_source ./mods/disabled/*/
+move {file_source} ./mods/enabled/
+```
+
+Filters can go in either part. Add `;toggle_state_condition=` to read each entry's state from a check instead; it can use `{file_source}`, `{file_name}`, `{folder_name}` and `{index}`.
+
+### Forwarders
+
+A forwarder opens another package file as a nested menu. It must be a `[*Name]` section.
+
+```ini
+[*Advanced Settings]
+;mode=forwarder
+package_source ./menus/advanced.ini
+```
+
+Any other commands in the section run first, then the file is opened. Keep those commands quick, since the menu waits for them. Inside the opened file, `./` means the folder that file is in.
+
+---
+
+## Command Headers
+
+Command headers go under a section name, before its commands.
+
+### Display
+
+| Header | Meaning |
+|---|---|
+| `;mode=` | The [item mode](#item-modes). |
+| `;footer=` | Footer to show until something else is saved, for example `;footer=Not installed`. Write it without quotes for v2.6.2 and earlier, where a quoted footer is ignored on submenu items. |
+| `;footer_highlight=true` | Draw the footer in the highlight color. |
+| `;footer_color=` | Footer color. |
+| `;text_color=` | Item name color. |
+| `;mini=true` | Shorter item. |
+| `;selection_mini=true` | Shorter items in the selection list this item opens. |
+| `;hold=true` | The user has to hold **A** to run it. The hold time is set in Ultrahand's settings (3 seconds by default, 0.5 to 5). Works with default, option, slot and toggle items. |
+| `;progress=true` | Show the progress spinner while a toggle runs. |
+| `;grouping=` | [Grouping](#grouping) for `file_source` lists. |
+
+Colors (`;text_color=`, `;footer_color=`, `;section_text_color=`, `;info_text_color=`) accept a hex value (`#RRGGBB` or `RRGGBB`) or a theme color name: `text`, `info`, `header`, `warning`, `section`, `on_value`, `off_value`, `healthy_ram`, `neutral_ram`, `bad_ram`, or `default`.
+
+### When to show an item
+
+An item is hidden if any of these don't match. They can be combined.
+
+| Header | Shows the item only when |
+|---|---|
+| `;system=erista` or `mariko` | The console is that hardware revision. |
+| `;ram_size_gb=4` or `8` | The console has that much RAM. |
+| `;device_state=handheld` or `docked` | The console is in that state when the menu is built. |
+| `;hos_version=` | The firmware matches, for example `>=19.0.0`. Operators: `>=`, `<=`, `>`, `<`. |
+| `;ams_version=` | Atmosphère matches, same operators. |
+| `;visibility_condition=` | A [check](https://github.com/ppkantorski/Ultrahand-Overlay/wiki/Command-Reference#checks) passes. |
+
+```ini
+[Disable sys-clk]
+;visibility_condition=module_is_active 00FF0000636C6BFF
+module stop 00FF0000636C6BFF
+```
+
+A condition is written as the check followed by its arguments. Arguments can be quoted, and system placeholders like `{ams_version}` work. A condition with an unknown check or missing arguments hides the item.
+
+### Toggle state
+
+| Header | Meaning |
+|---|---|
+| `;toggle_state_condition=` | The toggle shows ON when this check passes. Same format as `;visibility_condition=`. |
+
+### Table headers
+
+| Header | Default | Meaning |
+|---|---|---|
+| `;alignment=` | `right` | Value column alignment: `left`, `center` or `right`. |
+| `;offset=` | `164` | Where the value column starts, in pixels. |
+| `;spacing=` | `0` | Extra space between rows. |
+| `;start_gap=` | `20` | Space above the table. |
+| `;end_gap=` | `11` | Space below the table. `;gap=` is the same. |
+| `;wrapping_mode=` | `none` | Long text: `none`, `char`, `word` or `auto`. |
+| `;wrapping_indent=true` | `false` | Indent wrapped lines with `└`. |
+| `;scrollable=` | `true` | Whether the cursor can scroll through a long table. |
+| `;top_pivot=true` | `false` | Give the top of the table a stop for the cursor. |
+| `;bottom_pivot=true` | `false` | Give the bottom of the table a stop for the cursor. |
+| `;background=` | `true` | Draw the table background. |
+| `;bg_color=` | Theme | Background color. Only the RGB is used; transparency follows the theme. |
+| `;border=` | `true` | Draw the table border. |
+| `;header_indent=true` | `false` | Draw it like a category header: a bar on the left, values right-aligned. Sets offset 164, gaps of 17, and turns scrolling off. |
+| `;polling=true` | `false` | Refresh placeholder values about once a second. |
+| `;section_text_color=` | Theme | Label column color. |
+| `;info_text_color=` | Theme | Value column color. |
+
+### Trackbar headers
+
+| Header | Default | Meaning |
+|---|---|---|
+| `;min_value=` | `0` | Lowest value. |
+| `;max_value=` | `100` | Highest value. |
+| `;steps=` | Every whole number | Number of steps, for `step_trackbar`. |
+| `;units=` | None | Text after the value, like `%` or `MHz`. |
+| `;unlocked=true` | `false` | The slider moves without first pressing **A**. |
+| `;on_every_tick=true` | `false` | Run the script on every step while the D-pad is held. |
+
+---
+
+## Footers and Saved State
+
+Ultrahand keeps a `config.ini` in each package folder. Each item that saves something gets its own section:
+
+```ini
+[DNS MITM]
+footer=On
+
+[Get Latest Theme Pack]
+footer=Installed
+
+[Volume]
+index=75
+value=75
+```
+
+- `;footer=` is only the starting value. It's written to `config.ini` if nothing is saved yet.
+- `set-footer` saves a new footer for the item. Quote it if it has spaces: `set-footer 'Up to date'`.
+- Toggles save `On` or `Off`. If the script fails, the toggle flips back and the previous state is kept.
+- Trackbars save `index` and `value`.
+- In an `option` list, the check mark on the chosen entry lasts until Ultrahand closes. To show the choice on the item afterwards, call `set-footer` in the script (usually `set-footer {list_source(*)}` or `set-footer {file_name}`).
+- On regular items, the check mark or red X from the last run goes back to the normal footer after 3 seconds. A red X stays until you leave the page.
+
+Read your own values back with `ini_file ./config.ini` and `{ini_file(Section,key)}`, or keep them in a separate file you control.
+
+---
+
+## Hooks
+
+### `boot_package.ini`
+
+`[boot]` runs each time the package is opened.
+
+```ini
+[boot]
+try:
+!path_exists ./config/settings.ini
+copy ./defaults/settings.ini ./config/settings.ini
+```
+
+It's skipped when:
+
+- `use_boot_package=false` is set for the package in `/config/ultrahand/packages.ini`, or
+- quick launch is on for the package and it was opened directly with its launch combo.
+
+`boot_package.ini` is also where `exec <SECTION>` looks when no file is given, so it's a good place for shared routines.
+
+### `exit_package.ini`
+
+`[exit]` runs when the package is closed, unless `use_exit_package=false` is set for it in `packages.ini`.
+
+```ini
+[exit]
+set-ini-val ./state.ini last closed {timestamp}
 ```
 
 ---
 
-## UI & Display Commands
+## The Root Package
 
-### `notify` / `notification`
+`/switch/.packages/package.ini` is the root package. Its items appear in the Packages page under `Commands`, above the installed packages. A fresh install includes examples for rebooting to hekate entries, UMS and shutting down. Root packages have two extra hooks:
 
-Queues a notification toast that appears as an on-screen overlay.
+| File and section | Runs |
+|---|---|
+| `/switch/.packages/boot_package.ini` `[on-boot]` | Once, the first time Ultrahand starts after the console boots. |
+| `/switch/.packages/boot_package.ini` `[boot]` | When Ultrahand starts, and each time it's opened again after being hidden. |
+| `/switch/.packages/exit_package.ini` `[exit]` | When Ultrahand exits. |
 
-```
-notify <MESSAGE> [FONT_SIZE] [TEXT_ALIGNMENT] [SPLIT_TYPE] [DURATION_MS] [TITLE] [SHOW_TIME] [APP_NAME]
-```
+`Settings > System > Tools > Restore Root Package` puts the default root package back.
 
-| Parameter | Type | Default | Description |
-|---|---|---|---|
-| `MESSAGE` | string | *(required)* | Notification text. Up to 4 lines can be displayed. |
-| `FONT_SIZE` | integer (1–34) | 24 (with title), 26 (without) | Font size for the message text. |
-| `TEXT_ALIGNMENT` | `left`, `center`, `right` | `center` (no title), `left` (with title) | Text alignment. |
-| `SPLIT_TYPE` | `word`, `char` | `word` | How text wraps across lines. |
-| `DURATION_MS` | integer (≥500) | `4000` | Display duration in milliseconds. `0` keeps it visible until dismissed. |
-| `TITLE` | string | *(none)* | Optional notification title. |
-| `SHOW_TIME` | `true`, `false` | `true` | Shows a timestamp alongside the title. Requires a title. |
-| `APP_NAME` | string | *(none)* | Associates the notification with an icon at `/config/ultrahand/assets/notifications/{APP_NAME}.rgba`. Pass `""` for title to use `APP_NAME` without a title. |
+---
 
-All `[]` parameters are optional and interpreted based on their value and position.
+## Translations
 
-### `notify-now` / `notification-now`
+Add a `lang` folder with one JSON file per language. Ultrahand loads the file for its current language when the package opens. Keys are the original text and values are the translation.
 
-Same as `notify` but always displays immediately in slot 0 at highest priority, bypassing the queue. Default duration is 3000 ms.
-
-```
-notify-now <MESSAGE> [FONT_SIZE] [TEXT_ALIGNMENT] [SPLIT_TYPE] [DURATION_MS] [TITLE] [SHOW_TIME] [APP_NAME]
-```
-
-### API (External) Notifications
-
-External programs and sys-modules can trigger notifications by writing a JSON file to:
-
-```
-/config/ultrahand/notifications/{APP_ID}-{UNIQUE_ID}.notify
-```
-
-**JSON Format:**
 ```json
 {
-    "text": "This is a notification.",
-    "font_size": 24,
-    "split_type": "word",
-    "alignment": "left",
-    "duration": 4000,
-    "title": "My App",
-    "show_time": "true",
-    "priority": 20
+  "Install Theme": "テーマをインストール",
+  "Not installed": "未インストール"
 }
 ```
 
-All fields except `"text"` are optional. Notifications can be filtered per app by creating `/config/ultrahand/flags/notifications/{APP_ID}.flag`. Notification icons must be 50×50 px RGBA and go at `/config/ultrahand/assets/notifications/{APP_ID}.rgba`.
+Language codes: `en`, `es`, `fr`, `de`, `ja`, `ko`, `it`, `nl`, `pt`, `ru`, `uk`, `pl`, `zh-cn`, `zh-tw`.
 
-### `set-footer`
-
-Sets the footer label for the current command item, writing the value to `config.ini`. If the value contains the word `null`, the command is marked as failed and no change is made.
-
-```
-set-footer <TEXT>
-```
-
-### `refresh`
-
-Triggers a reload of the current package page, the active theme, the current package data, or the wallpaper.
-
-```
-refresh
-refresh theme
-refresh package
-refresh wallpaper
-```
-
-When called without arguments, the page refreshes and the cursor returns to the top.
-
-### `refresh-to`
-
-Refreshes the current page and moves the cursor to the item matching the specified name and optional value.
-
-```
-refresh-to <ITEM_NAME> [ITEM_VALUE] [EXACT_MATCH]
-```
-
-`EXACT_MATCH` is `true` by default. When `false`, checks if the value is contained within the item text rather than requiring an exact match.
-
-### `back`
-
-Simulates a **B** button press, navigating back one level.
-
-```
-back
-```
-
-### `logging`
-
-Enables command and error logging for the current package execution. Logs are written to `log.txt` in the package folder.
-
-```
-logging
-```
-
-### `clear`
-
-Clears Ultrahand-internal caches or log files.
-
-```
-clear log
-clear hex_sum_cache
-```
+Translations apply to item names, footers, headers, table cells and notifications. Use `{ovl_language}` if a script needs to know the language.
 
 ---
 
-## Command Modes
+## Memory and Buffer Settings
 
-The `;mode=` header defines how a list item behaves and is rendered.
+File commands use buffers whose sizes depend on how much memory the overlay has. You can override them in `/config/ultrahand/config.ini` under `[memory]`. Values are in bytes and are read each time a script starts. The defaults suit almost every package; only raise them if large copies or downloads are slow and you have memory to spare.
 
-### `;mode=default`
+| Key | Used by | Default (6 MB overlay memory) |
+|---|---|---|
+| `copy_buffer_size` | Copying files | 262144 |
+| `unzip_read_buffer` | `unzip` | 262144 |
+| `unzip_write_buffer` | `unzip` | 131072 |
+| `download_read_buffer` | `download` | 131072 |
+| `download_write_buffer` | `download` | 131072 |
+| `hex_buffer_size` | Hex commands and `{hex_file(...)}` | 32768 |
 
-Standard execution. The command runs immediately when the user presses **A**.
+Above 8 MB of overlay memory the copy, unzip and download defaults are larger, and at 4 MB they're smaller.
 
-```ini
-[Reboot]
-reboot
-```
+---
 
-### `;mode=toggle`
-
-A two-state ON/OFF toggle. Use `toggle?on` or `toggle?off` to set the initial default state. Pair with `on:` and `off:` blocks.
-
-```ini
-[Auto Brightness]
-;mode=toggle?on
-on:
-backlight auto on
-off:
-backlight auto off
-```
-
-> **Note:** `;mode=hold` is no longer a valid mode. Use `;hold=true` with `default`, `option`, or `slot` instead.
-
-### `;mode=option`
-
-Displays a dropdown list of options. The selected option is shown as the footer.
+## Complete Example
 
 ```ini
-[*Graphics Quality]
-;mode=option
-list_source '(Low, Medium, High, Ultra)'
-```
+;title=Example Package
+;version=1.2.0
+;creator=YourName
+;about=Shows the common building blocks of a package.
+;color=#7AA2F7
+;show_widget=true
 
-### `;mode=slot`
+[@Main]
 
-Similar to `option` but uses a distinct display symbol. Use `set-footer {list_source(*)}` to write the active selection to the footer.
+[Package Info]
 
-```ini
-[*Save Slot]
-;mode=slot
-list_source '(Slot A, Slot B, Slot C)'
-set-footer {list_source(*)}
-```
-
-### `;mode=trackbar`
-
-A continuous slider between a minimum and maximum value.
-
-```ini
-[Brightness]
-;mode=trackbar
-;min_value=0
-;max_value=100
-;units=%
-backlight {value}
-```
-
-### `;mode=step_trackbar`
-
-A slider with a fixed number of discrete steps.
-
-```ini
-[CPU Profile]
-;mode=step_trackbar
-;min_value=0
-;max_value=5
-;steps=6
-```
-
-### `;mode=named_step_trackbar`
-
-A step trackbar where each step has a named label drawn from a `list_source` or `list_file_source`. Does not use `;min_value=`, `;max_value=`, `;units=`, or `;steps=`.
-
-```ini
-[Performance Mode]
-;mode=named_step_trackbar
-list_source '(Eco, Normal, Boost, Turbo)'
-```
-
-### `;mode=table`
-
-Renders a structured display table. Tables support live placeholder polling when `;polling=true`.
-
-```ini
-[System Info]
+[Status]
 ;mode=table
-;alignment=left
 ;polling=true
-'Atmosphere'='{ams_version}'
-'HorizonOS'='{hos_version}'
-```
+'Atmosphère' = '{ams_version}'
+'Firmware' = '{hos_version}'
+'IP' = '{local_ip}'
 
-### `;mode=forwarder`
+[Settings]
+[DNS MITM]
+;mode=toggle
+;toggle_state_condition=matching_ini_val /atmosphere/config/system_settings.ini atmosphere enable_dns_mitm u8!0x1
+on:
+set-ini-val /atmosphere/config/system_settings.ini atmosphere enable_dns_mitm u8!0x1
+off:
+set-ini-val /atmosphere/config/system_settings.ini atmosphere enable_dns_mitm u8!0x0
 
-Points to another package's `.ini` file, opening it as a sub-menu.
-
-```ini
-[*Advanced Options]
-;mode=forwarder
-package_source './include/advanced.ini'
-```
-
-### `;mode=text`
-
-Displays static or dynamic text content.
-
----
-
-## Grouping Modes
-
-The `;grouping=` header controls how `file_source` results are grouped into section headers. Only valid on commands that use `file_source`.
-
-| Value | Behaviour |
-|---|---|
-| `default` | No grouping. Items are listed without section headers. |
-| `split` | Groups by the parent folder name of each matched file. |
-| `split2` | Groups by the portion of the parent folder name **before** the first ` - ` separator; the portion after becomes the item label. |
-| `split3` | Groups by the portion of the **filename** before the first ` - ` separator; the portion after becomes the item label. |
-| `split4` | Groups by the grandparent folder name (two levels up). |
-| `split5` | Same split logic as `split2` but applied to `file_source` types where `split2` is not applicable. |
-
-```ini
-[*Patch List]
+[*Reboot To]
 ;mode=option
-;grouping=split2
-file_source './pchtxts/*/*.pchtxt'
+;hold=true
+list_source '(hekate, UMS)'
+reboot {list_source(*)}
+
+[@Downloads]
+
+[Updates]
+[Get Latest Theme Pack]
+;footer=Not installed
+try:
+download https://example.com/themes.zip ./downloads/
+unzip ./downloads/themes.zip /themes/
+delete ./downloads/themes.zip
+set-footer Installed
+notify 'Theme pack installed'
+try:
+delete ./downloads/themes.zip
+force_failure
+
+[*Install Theme]
+;mode=option
+file_source /themes/*.ini
+copy {file_source} /config/ultrahand/theme.ini
+set-footer {file_name}
+refresh theme
 ```
 
 ---
 
-## Source Functions
-
-Source functions define where list data is pulled from and act as dynamic input providers for commands and placeholders.
-
-### `list_source`
-
-Defines an inline list for `option`, `slot`, `named_step_trackbar`, or other list-based modes.
-
-```ini
-list_source '(Value A, Value B, Value C)'
-```
-
-Use `{list_source(<INDEX>)}` to reference a specific item by zero-based index. Use `{list_source(*)}` to reference the currently selected item.
-
-### `list_file_source`
-
-Reads entries from a plain text file (one entry per line). Also compatible with tables, where it renders each line as a row.
-
-```
-list_file_source <PATH_TO_TEXT_FILE>
-```
-
-### `list`
-
-Inline directive for defining a list from a literal string within a command context.
-
-```
-list '(Item 1, Item 2, Item 3)'
-```
-
-### `list_file`
-
-Inline directive for reading a list from a text file within a command context.
-
-```
-list_file <PATH_TO_TEXT_FILE>
-```
-
-### `file_source`
-
-Iterates over files matching a wildcard pattern, exposing each matched file as a source value. In `on:` / `off:` toggle sections, evaluates file existence to determine toggle state.
-
-```
-file_source <WILDCARD_PATH_PATTERN>
-```
-
-Additional variables available within `file_source` contexts:
-
-| Variable | Description |
-|---|---|
-| `{file_name}` | The filename (without extension) of the current matched file. |
-| `{folder_name}` | The name of the parent folder of the current matched file. |
-| `{sourced_path}` | The full resolved path of the current matched file. |
-
-### `filter`
-
-Inline directive that excludes specific paths from the results of the enclosing `file_source` resolution.
-
-```
-filter <PATH_TO_FILTER_TXT>
-```
-
-### `ini_file_source`
-
-Uses section names from an INI file as the list values.
-
-```
-ini_file_source <PATH_TO_INI_FILE>
-```
-
-### `ini_file`
-
-Reads a value from an INI file, making it available via `{ini_file(<SECTION>, <KEY>)}`.
-
-```
-ini_file <PATH_TO_INI_FILE>
-```
-
-### `json_source`
-
-Inline directive for defining a JSON object from a literal string.
-
-```
-json_source '[{"key":"value"}, ...]' <KEY>
-```
-
-Use `{json_source(<KEY>)}` to retrieve values.
-
-### `json_file_source`
-
-Reads a JSON file as the data source. Optionally filters by a specific key.
-
-```
-json_file_source <PATH_TO_JSON_FILE> [JSON_KEY]
-```
-
-Additional variables: `{jsonPath}`, `{jsonKey}`.
-
-### `json`
-
-Inline directive for defining a JSON mapping from a literal string.
-
-```
-json '{"key1":"value1","key2":"value2"}'
-```
-
-Use `{json(<KEY>)}` to retrieve values.
-
-### `json_file`
-
-Inline directive for reading JSON data from a file within a command context.
-
-```
-json_file <PATH_TO_JSON_FILE>
-```
-
-### `hex_file`
-
-Inline directive for reading and parsing hex data from a binary file.
-
-```
-hex_file <PATH_TO_FILE>
-```
-
-### `package_source`
-
-Forwards execution to another package's INI file. Used with `;mode=forwarder`.
-
-```
-package_source '<PATH_TO_PACKAGE_INI_FILE>'
-```
-
----
-
-## Placeholder Variables
-
-Placeholders are resolved at runtime and inserted into command arguments. They use `{...}` syntax. Placeholders support nesting (e.g. `{math({index}+1)}`).
-
-### Device Information
-
-| Placeholder | Description |
-|---|---|
-| `{ram_vendor}` | RAM vendor name. |
-| `{ram_model}` | RAM model number. |
-| `{ams_version}` | Atmosphere version (e.g. `1.7.1`). |
-| `{hos_version}` | Horizon OS version (e.g. `18.1.0`). |
-| `{cpu_speedo}` | CPU speedo fuse value. |
-| `{cpu_iddq}` | CPU IDDQ fuse value. |
-| `{gpu_speedo}` | GPU speedo fuse value. |
-| `{gpu_iddq}` | GPU IDDQ fuse value. |
-| `{soc_speedo}` | SOC speedo fuse value. |
-| `{soc_iddq}` | SOC IDDQ fuse value. |
-| `{title_id}` | Title ID of the currently running game. Returns `null` when idle. |
-| `{build_id}` | Build ID of the currently running game. |
-| `{local_ip}` | Local IP address of the device. |
-| `{backlight}` | Current handheld backlight level. |
-| `{volume}` | Current system master volume level. |
-| `{package_version}` | Version string of the current package (from the package header). |
-
-### Trackbar / List State
-
-| Placeholder | Description |
-|---|---|
-| `{value}` | Current value of the active trackbar/slider. |
-| `{index}` | Current index of the active selection or list. |
-
-### Source Accessors
-
-| Placeholder | Description |
-|---|---|
-| `{list_source(<INDEX>)}` | Fetches an item from the current `list_source` by zero-based index. |
-| `{list_source(*)}` | Returns the currently selected item from the active `list_source`. |
-| `{json(<KEY>)}` | Fetches a value from the current inline JSON source by key. |
-| `{json_source(<KEY>)}` | Fetches a value from the current `json_source` by key. |
-| `{ini_file(<SECTION>, <KEY>)}` | Returns the value for a key in a section of the current INI source. |
-
-### String Manipulation
-
-| Placeholder | Description |
-|---|---|
-| `{slice(<STRING>, <START>, <END>)}` | Returns a substring from `START` to `END` (exclusive). |
-| `{split(<STRING>, <PATTERN>, <INDEX>)}` | Splits a string by a delimiter and returns the part at `INDEX`. |
-| `{length(<STRING>)}` | Returns the character count of the string. Leading/trailing whitespace is trimmed. |
-
-### Numeric & Encoding Conversions
-
-| Placeholder | Description |
-|---|---|
-| `{decimal_to_hex(<DECIMAL>)}` | Converts a decimal integer to a hex string. |
-| `{decimal_to_hex(<DECIMAL>, <BYTE_GROUP_SIZE>)}` | Same, with explicit byte group size. |
-| `{ascii_to_hex(<ASCII>)}` | Converts an ASCII string to its hex representation. |
-| `{hex_to_rhex(<HEX>)}` | Reverses byte order of a hex string (big-endian ↔ little-endian). |
-| `{hex_to_decimal(<HEX>)}` | Converts a hex string to its decimal representation. |
-| `{base64_decode(<ENCODED_STRING>)}` | Decodes a Base64-encoded string. |
-
-### Math & Logic
-
-| Placeholder | Description |
-|---|---|
-| `{math(<EXPRESSION>)}` | Evaluates a mathematical expression. Supports `+`, `-`, `*`, `/`, `%`, and parentheses. |
-| `{math(<EXPRESSION>, true)}` | Same, but forces integer output. |
-| `{random(<START>, <END>)}` | Returns a random integer between `START` and `END` (inclusive). |
-
-### Time
-
-| Placeholder | Description |
-|---|---|
-| `{timestamp}` | Returns the current Unix timestamp as a string. |
-| `{timestamp(<FORMAT>)}` | Returns the current time formatted per a `strftime` format string (e.g. `{timestamp(%Y-%m-%d)}`, `{timestamp(%s.%f)}` for fractional seconds). |
-
----
-
-## Symbol Placeholders
-
-These render as graphical button/UI symbols rather than text.
-
-### Controller Buttons
-
-| Placeholder | Symbol |
-|---|---|
-| `{A}`, `{B}`, `{X}`, `{Y}` | Face buttons |
-| `{L}`, `{R}`, `{ZL}`, `{ZR}` | Shoulder / trigger buttons |
-| `{DUP}`, `{DDOWN}`, `{DLEFT}`, `{DRIGHT}` | D-Pad directions |
-| `{LS}`, `{RS}` | Left stick / right stick clicks |
-| `{PLUS}`, `{MINUS}` | Plus and Minus buttons |
-
-### System Buttons
-
-| Placeholder | Symbol |
-|---|---|
-| `{POWER}` | Power button |
-| `{HOME}` | Home button |
-| `{CAPTURE}` | Capture button |
-
-### Directional Arrows
-
-| Placeholder | Symbol |
-|---|---|
-| `{UP_ARROW}`, `{DOWN_ARROW}`, `{LEFT_ARROW}`, `{RIGHT_ARROW}` | Cardinal arrows |
-| `{RIGHT_UP_ARROW}`, `{RIGHT_DOWN_ARROW}`, `{LEFT_UP_ARROW}`, `{LEFT_DOWN_ARROW}` | Diagonal arrows |
-
-### UI Icons
-
-| Placeholder | Symbol |
-|---|---|
-| `{REFRESH_SYMBOL}` | Refresh/reload icon |
-| `{WARNING_SYMBOL}` | Warning/caution icon |
-| `{INFO_SYMBOL}` | Information icon |
-
----
-
-*For package structure, headers, boot/exit hooks, and configuration options, see the [Package Reference](https://github.com/ppkantorski/Ultrahand-Overlay/wiki/Package-Reference).*
-
-*For the latest updates and community packages, visit [github.com/ppkantorski/Ultrahand-Overlay](https://github.com/ppkantorski/Ultrahand-Overlay).*
+*Commands, checks and placeholders are listed in the [Command Reference](https://github.com/ppkantorski/Ultrahand-Overlay/wiki/Command-Reference). More examples are in [Ultrahand-Packages](https://github.com/ppkantorski/Ultrahand-Packages).*
