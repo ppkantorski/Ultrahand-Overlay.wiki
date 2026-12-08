@@ -1,4 +1,4 @@
-> **Current as of:** Ultrahand Overlay v2.6.3
+> **Current as of:** Ultrahand Overlay v2.6.5
 
 This page explains how an Ultrahand package is put together: the folder, the package file, how sections become menu items, the headers that control each item, hooks, and the files Ultrahand writes for you. For the commands themselves, see the [Command Reference](https://github.com/ppkantorski/Ultrahand-Overlay/wiki/Command-Reference).
 
@@ -76,7 +76,7 @@ Package headers describe the package itself. Put them at the top of `package.ini
 
 | Header | Meaning |
 |---|---|
-| `;title=` | Name shown in the Packages list and at the top of the package. Defaults to the folder name. |
+| `;title=` | Name shown in the Packages list and at the top of the package. Defaults to the folder name. Users can translate it with `/switch/.packages/lang/` (see [Translations](#translations)). |
 | `;display_title=` | Different name to show inside the package, if you want one. |
 | `;version=` | Version string. Also available as `{package_version}`. |
 | `;creator=` | Author. Several names can be separated with commas. |
@@ -86,7 +86,7 @@ Package headers describe the package itself. Put them at the top of `package.ini
 | `;show_version=true` | Show the version under the title instead of the current section name. Default `false`. |
 | `;show_widget=true` | Show the clock and status widget inside the package. |
 
-Users can turn off custom title colors with `In-Package Titles` in `Settings > Widget Settings`, in which case every package uses the theme's color.
+Users can turn off custom title colors with `In-Package Titles` under `Label Colors` in `Settings > Theme` (the second page, D-pad right), in which case every package uses the theme's color.
 
 ---
 
@@ -166,7 +166,17 @@ Which state a toggle starts in is decided in this order:
 3. The state saved in `config.ini` from last time.
 4. The default in the mode, `;mode=toggle?on` or `;mode=toggle?off`.
 
-`toggle_state_condition` is the most reliable choice, because it reads the real state of the system every time the menu is built.
+`toggle_state_condition` is the most reliable choice, because it reads the real state of the system every time the menu is built. With the `matching_val` check it can also compare a placeholder:
+
+```ini
+[Airplane Mode]
+;mode=toggle
+;toggle_state_condition=matching_val {airplane_state} on
+on:
+airplane on
+off:
+airplane off
+```
 
 ### `option`
 
@@ -206,9 +216,39 @@ set-ini-val ./config/profile.ini profile index {index}
 - `trackbar` moves through every whole number from min to max.
 - `step_trackbar` moves in `;steps=` evenly spaced steps.
 - `named_step_trackbar` takes its steps from a `list_source` or `list_file_source`. `{value}` is the step label and `{index}` its position from 0. It ignores `;min_value=`, `;max_value=`, `;steps=` and `;units=`.
-- The last value and index are saved in `config.ini` and restored next time.
+- The last value and index are saved in `config.ini` and restored next time, unless `;value=` sets where the bar starts.
 - If the script fails, it's retried a few times.
 - With `;on_every_tick=true` the script also runs while the D-pad is held. Without it, it runs on each press and when a hold or touch slide ends.
+
+#### Starting at a live value
+
+`;value=` sets the value the bar starts at. It's read each time the menu opens, so the bar follows changes made outside the package, such as the volume buttons or Quick Settings. It takes placeholders and chains them like a command line (`{backlight}`, `{volume}`, `{ini_file(...)}`, `{json_file(...)}`, `{math(...)}`, `{if_...}` and so on), using the `ini_file`, `json_file` and `hex_file` lines above it in the section. For a `named_step_trackbar` it can be a step's name or its number. If it's missing or doesn't resolve, the bar starts at its last saved value.
+
+```ini
+[Brightness]
+;mode=trackbar
+;units=%
+;value={backlight}
+backlight {value}
+```
+
+#### Icons and layout
+
+- `;icon=` puts an icon on the left of the bar. It takes a glyph or a [symbol placeholder](https://github.com/ppkantorski/Ultrahand-Overlay/wiki/Command-Reference#symbols), such as `{VOLUME}` or `{BRIGHTNESS}`. With `{VOLUME}`, the icon shows as muted at the lowest value.
+- `;show_label=false` hides the label and the value. The bar sits in the middle of its row, with the icon still on the left.
+
+```ini
+[Volume]
+;mode=step_trackbar
+;steps=16
+;units=%
+;icon={VOLUME}
+;show_label=false
+;value={volume}
+volume {value}
+```
+
+> **Note:** `;value=`, `;icon=` and `;show_label=` are new in v2.6.5. Earlier versions ignore them.
 
 ### `table`
 
@@ -353,7 +393,7 @@ Command headers go under a section name, before its commands.
 | `;text_color=` | Item name color. |
 | `;mini=true` | Shorter item. |
 | `;selection_mini=true` | Shorter items in the selection list this item opens. |
-| `;hold=true` | The user has to hold **A** to run it. The hold time is set in Ultrahand's settings (3 seconds by default, 0.5 to 5). Works with default, option, slot and toggle items. |
+| `;hold=true` | The user has to hold **A** to run it. The hold time is `Hold Duration` in `Settings > Miscellaneous > Input Settings` (2 seconds by default, 0.5 to 5). Works with default, option, slot and toggle items. |
 | `;progress=true` | Show the progress spinner while a toggle runs. |
 | `;grouping=` | [Grouping](#grouping) for `file_source` lists. |
 
@@ -418,6 +458,9 @@ A condition is written as the check followed by its arguments. Arguments can be 
 | `;units=` | None | Text after the value, like `%` or `MHz`. |
 | `;unlocked=true` | `false` | The slider moves without first pressing **A**. |
 | `;on_every_tick=true` | `false` | Run the script on every step while the D-pad is held. |
+| `;value=` | Last saved value | Where the bar starts, read each time the menu opens. Takes placeholders. See [Starting at a live value](#starting-at-a-live-value). |
+| `;icon=` | None | Icon on the left of the bar: a glyph or a symbol placeholder like `{VOLUME}`. |
+| `;show_label=false` | `true` | Hide the label and value, and center the bar in its row. |
 
 ---
 
@@ -481,7 +524,21 @@ set-ini-val ./state.ini last closed {timestamp}
 
 ## The Root Package
 
-`/switch/.packages/package.ini` is the root package. Its items appear in the Packages page under `Commands`, above the installed packages. A fresh install includes examples for rebooting to hekate entries, UMS and shutting down. Root packages have two extra hooks:
+`/switch/.packages/package.ini` is the root package. Its items appear on the Packages page, below the installed packages. Where exactly depends on `Settings > Miscellaneous > Menu Settings`:
+
+- **Root Package First** puts them above the installed packages.
+- **Inline Packages** moves the installed packages to the Overlays page, so the root package's items are the only thing on the Packages page. Its footer then calls it **Controls**, as it also does when no other package is installed.
+
+If the file doesn't start with a header section, Ultrahand adds a `Commands` header above the first item.
+
+A fresh install writes a default root package with these sections:
+
+- **Sleep Mode**, **Shutdown** (hold), and a **Reboot To** submenu with Boot Entry, INI Entry, hekate, hekate UMS and a plain Reboot.
+- A **Controls** section with Brightness and Volume sliders (handheld only) and an Airplane Mode toggle.
+
+Updating to v2.6.5 replaces an old default `package.ini` that was never changed (it's matched by its CRC32). A root package you edited is kept as it is.
+
+Root packages have two extra hooks:
 
 | File and section | Runs |
 |---|---|
@@ -490,6 +547,8 @@ set-ini-val ./state.ini last closed {timestamp}
 | `/switch/.packages/exit_package.ini` `[exit]` | When Ultrahand exits. |
 
 `Settings > System > Tools > Restore Root Package` puts the default root package back.
+
+The root package can have its own `lang` folder in `/switch/.packages/lang/`. Its translations apply only to the root package's items and the pages they open, plus the names of the installed packages in the list. See [Translations](#translations).
 
 ---
 
@@ -506,7 +565,29 @@ Add a `lang` folder with one JSON file per language. Ultrahand loads the file fo
 
 Language codes: `en`, `es`, `fr`, `de`, `ja`, `ko`, `it`, `nl`, `pt`, `ru`, `uk`, `pl`, `zh-cn`, `zh-tw`.
 
-Translations apply to item names, footers, headers, table cells and notifications. Use `{ovl_language}` if a script needs to know the language.
+Translations apply to item names, footers, headers, table cells, track bar labels, named step names and notifications. The saved `config.ini` values and the commands still use the original text. Use `{ovl_language}` if a script needs to know the language.
+
+A package's translation comes before Ultrahand's built-in translations. For example, if your `ja.json` translates "Shutdown", your translation is used instead of Ultrahand's. Names that start with icons are still matched, so `[  Shutdown]` uses the translation of "Shutdown" and keeps its icon.
+
+### Package and overlay names
+
+The names in the lists come from outside the packages, so they're translated by two shared folders that use the same JSON format:
+
+| File | Translates |
+|---|---|
+| `/switch/.packages/lang/<code>.json` | Package names (the `;title=`, or the folder name), and the root package's items |
+| `/switch/.overlays/lang/<code>.json` | Overlay names |
+
+The translated names appear in the Overlays and Packages lists, on each item's Settings page (**Y**), and as package titles. "Ultrahand" (the logo) is never translated. If a folder doesn't exist, nothing changes and nothing extra is read.
+
+```json
+{
+  "Status Monitor": "ステータスモニター",
+  "My Package": "マイパッケージ"
+}
+```
+
+> **Note:** Before v2.6.5, names could be changed with `custom_name` and `custom_version` in `/config/ultrahand/overlays.ini` and `packages.ini`. Those keys are no longer used, and `Settings > System > Tools > Clean System INIs` removes them.
 
 ---
 
@@ -556,6 +637,14 @@ on:
 set-ini-val /atmosphere/config/system_settings.ini atmosphere enable_dns_mitm u8!0x1
 off:
 set-ini-val /atmosphere/config/system_settings.ini atmosphere enable_dns_mitm u8!0x0
+
+[Volume]
+;mode=trackbar
+;units=%
+;icon={VOLUME}
+;on_every_tick=true
+;value={volume}
+volume {value}
 
 [*Reboot To]
 ;mode=option
