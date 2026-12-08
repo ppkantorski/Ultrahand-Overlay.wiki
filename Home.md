@@ -5,7 +5,7 @@ Ultrahand is an overlay menu for the Nintendo Switch. It opens on top of whateve
 - **Launches overlays.** It replaces Tesla Menu, so existing Tesla `.ovl` overlays work as they are.
 - **Runs packages.** A package is a folder with a `package.ini` written in **UltraScript**, Ultrahand's command language. Each section becomes a menu item: toggles, sliders, lists, tables and buttons. Packages can copy and edit files, download and unzip, patch binaries, change system settings, reboot into hekate entries, and a lot more.
 
-This wiki is mainly for people writing packages. It's current as of **v2.6.3**.
+This wiki is mainly for people writing packages. It's current as of **v2.6.5**.
 
 ---
 
@@ -38,7 +38,7 @@ Press **ZL + ZR + D-pad Down** to open it. Tesla's default combo also works, and
 
 | Button | What it does |
 |---|---|
-| D-pad left / right | Switch between the Overlays and Packages pages |
+| D-pad left / right | Switch between the Overlays and Packages pages (see below) |
 | **A** | Open an overlay or package, or run a command |
 | **B** | Go back |
 | **-** | Show a command's script before running it |
@@ -47,6 +47,27 @@ Press **ZL + ZR + D-pad Down** to open it. Tesla's default combo also works, and
 | **Y** | Settings for the overlay or package under the cursor (launch combo, priority, hooks and so on) |
 
 While a command is running, **X** hides the overlay and the command keeps going in the background.
+
+`Settings > Miscellaneous > Menu Settings` changes how the main pages are laid out:
+
+- **Inline Packages** lists your packages under the overlays on the first page. The second page then holds only the root package's commands, and its footer calls it **Controls**.
+- **Root Package First** puts the root package's commands above your packages instead of below them.
+- **Page Swap** puts the Packages page first.
+- **Single Page** shows only the first page.
+
+---
+
+## Translating Names
+
+Ultrahand's own text follows its language setting. Names that come from packages and overlays can be translated too, with a `lang` folder holding one JSON file per language (`en.json`, `ja.json` and so on):
+
+| Folder | Translates |
+|---|---|
+| `/switch/.packages/MyPackage/lang/` | Everything inside that package (see [Translations](https://github.com/ppkantorski/Ultrahand-Overlay/wiki/Package-Reference#translations)) |
+| `/switch/.packages/lang/` | Package names in the list, and the root package's commands |
+| `/switch/.overlays/lang/` | Overlay names in the list |
+
+Translated names are also used on each item's Settings page (**Y**) and as package titles. "Ultrahand" itself is never translated.
 
 ---
 
@@ -81,10 +102,11 @@ From there, the [Package Reference](https://github.com/ppkantorski/Ultrahand-Ove
 |---|---|
 | `/switch/.overlays/` | Overlays (`.ovl`). Ultrahand itself is `ovlmenu.ovl`. |
 | `/switch/.packages/` | Packages, one folder each. |
-| `/switch/.packages/package.ini` | The root package. Its items appear on the Packages page above your packages. |
+| `/switch/.packages/package.ini` | The root package. Its items appear on the Packages page below your packages (or above them, with Root Package First). |
+| `/switch/.packages/lang/`, `/switch/.overlays/lang/` | Translations for package and overlay names, and the root package's commands. |
 | `/config/ultrahand/config.ini` | Ultrahand's settings. |
 | `/config/ultrahand/overlays.ini`, `packages.ini` | Per-overlay and per-package settings (combos, priority, hooks). |
-| `/config/ultrahand/themes/`, `wallpapers/`, `lang/` | Themes, wallpapers and Ultrahand's translations. |
+| `/config/ultrahand/themes/`, `wallpapers/`, `lang/` | Themes, wallpapers and Ultrahand's own translations. |
 
 ---
 
