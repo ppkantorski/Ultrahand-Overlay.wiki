@@ -1,4 +1,4 @@
-> **Current as of:** Ultrahand Overlay v2.6.3
+> **Current as of:** Ultrahand Overlay v2.6.5
 
 This page covers **UltraScript**, the command language Ultrahand packages are written in. It lists every command, check and placeholder, and explains how a script actually runs. For package layout, menu sections, command headers, hooks and `config.ini`, see the [Package Reference](https://github.com/ppkantorski/Ultrahand-Overlay/wiki/Package-Reference).
 
@@ -54,7 +54,8 @@ Not every command reports failure. These do:
 | `exec` | The executed section failed, or the second argument isn't an `.ini` path. |
 | `open` | The overlay file doesn't exist. |
 | `reboot boot`, `reboot ini`, `reboot <payload>` | The target couldn't be set up. |
-| `module`, `ipc-exec`, `ntp-sync`, `set-region` | The system call failed. |
+| `module`, `ipc-exec`, `ntp-sync`, `set-region`, `hibernate` | The system call failed. |
+| `airplane` | The argument isn't `on` or `off`, or the system call failed. |
 | `set-ini-val-matching-key`, `remove-ini-key-matching-key` | The INI file doesn't exist. |
 | `set-footer` | The text contains `null`. |
 | `pchtxt2ips`, `pchtxt2cheat` | The conversion failed. |
@@ -220,7 +221,7 @@ Downloads a file. If the destination ends in `/`, the file is saved in that fold
 download <URL> <DESTINATION>
 ```
 
-The first download after Ultrahand starts syncs the clock with `pool.ntp.org`, because a wrong clock makes HTTPS fail. This can be turned off with `Auto NTP Sync` in `Settings > Miscellaneous`.
+The first download after Ultrahand starts syncs the clock with `pool.ntp.org`, because a wrong clock makes HTTPS fail. This can be turned off with `NTP Sync Downloads` in `Settings > Miscellaneous`.
 
 ### `download-no-retry`
 
@@ -392,6 +393,7 @@ Checks test something and set the result to success or failure. Put `!` in front
 | `matching_ini_val` | `matching_ini_val <FILE> <SECTION> <KEY> <VALUE...>` | The key's value equals `<VALUE>` exactly. Everything after the key is the value. |
 | `matching_hex_val` | `matching_hex_val <FILE> <OFFSET> <HEX>` | The bytes at the offset match. The offset can be decimal or `0x` hex. |
 | `matching_hex_val_custom` | `matching_hex_val_custom <FILE> <MARKER> <OFFSET> <HEX>` | The bytes at the offset from a text marker match. Finds the marker the same way `hex-by-custom-offset` does. The `#` raw-hex marker form works from v2.6.3. |
+| `matching_val` | `matching_val <VALUE> <VALUE...>` | The two values are the same text, after placeholders. Everything after the first value is the second. New in v2.6.5. |
 | `ipc_exists` | `ipc_exists <SERVICE>` | The system service is registered (for example `sysclk`). |
 | `module_exists` | `module_exists <TITLE_ID>` | The sysmodule is installed under `/atmosphere/contents/`. |
 | `module_is_active` | `module_is_active <TITLE_ID>` | The sysmodule is running. |
@@ -402,6 +404,14 @@ Title IDs can be written as 16 hex digits or with a `0x` prefix.
 [Show Only If Installed]
 ;visibility_condition=module_exists 00FF0000636C6BFF
 module stop 00FF0000636C6BFF
+
+[Airplane Mode]
+;mode=toggle
+;toggle_state_condition=matching_val {airplane_state} on
+on:
+airplane on
+off:
+airplane off
 ```
 
 ---
@@ -433,6 +443,22 @@ shutdown                Power off the console
 shutdown controllers    Disconnect all Bluetooth controllers
 ```
 
+### `hibernate`
+
+Puts the console to sleep, like pressing POWER. The script continues after the console wakes, so follow it with `exit` if Ultrahand should be closed by then.
+
+```
+hibernate
+```
+
+### `airplane`
+
+Turns Airplane Mode on or off. It's the same switch as in System Settings. `{airplane_state}` reads it.
+
+```
+airplane on | off
+```
+
 ### `backlight`
 
 ```
@@ -443,11 +469,31 @@ backlight auto on | auto off
 
 ### `volume`
 
-Sets the master volume from `0` to `150`. Values over `100` boost past the normal maximum.
+Sets the system volume from `0` to `100`. It's the same volume the volume buttons and Quick Settings change, on the output in use (speaker, headphones, TV, USB or Bluetooth). It's kept after a reboot. `{volume}` reads it.
 
 ```
-volume <0-150>
+volume <0-100>
 ```
+
+> **Note:** Up to v2.6.4, `volume` set the master volume (`0` to `150`). Packages that relied on that, including values over `100`, should use `master_volume` from v2.6.5.
+
+### `master_volume`
+
+Sets the master volume from `0` to `150`. This is a scale on top of the system volume, and values over `100` boost past the normal maximum. `{master_volume}` reads it.
+
+```
+master_volume <0-150>
+```
+
+The user's `Master Volume` setting in `Settings > Miscellaneous` decides where it applies:
+
+| Setting | Effect |
+|---|---|
+| Both (default) | The master volume applies everywhere. |
+| Handheld | Applies in handheld mode. While the sound plays on the TV, the master volume is held at 100%, and it returns when you undock. |
+| Docked | The opposite of Handheld. |
+
+`{master_volume}` keeps showing the user's level while it's held at 100%.
 
 ### `set-region`
 
@@ -567,11 +613,16 @@ Any homebrew or sysmodule can show a notification by writing a JSON file to:
   "split_type": "word",
   "duration": 4000,
   "show_time": "true",
-  "priority": 20
+  "priority": 20,
+  "silent": false,
+  "live": true
 }
 ```
 
 - Only `text` is required.
+- `"silent": true` shows the notification without its sound.
+- `"live"` controls stale notifications. A notification that waited more than 3 seconds before a libultrahand overlay could show it (for example, while a non-libultrahand overlay was open) is deleted without being shown. This is on by default. Set `"live": false` to always show it, or `"live": <ms>` (500 to 60000) for a different grace period. Notifications that arrive while an overlay is running always queue and show as usual.
+- The age is taken from the number after the `-` in the file name (`<APP_ID>-<TICK>.notify`, as written by libultrahand's `pushNotificationJson`), so clock changes don't affect it. Without one, the file's time is used.
 - `font_size` is clamped to 8 to 48. `duration` follows the same rules as `notify`. Higher `priority` is shown first (default 20); ties go to the older file.
 - The time shown is when the file was written.
 - The icon is `/config/ultrahand/assets/notifications/<APP_ID>.rgba`, 50x50 RGBA.
@@ -663,7 +714,9 @@ A placeholder that can't be resolved becomes the text `null`. Use `{if_null(...)
 | `{title_id}` | Title ID of the running game, or `null` |
 | `{build_id}` | Build ID of the running game, or `null` |
 | `{local_ip}` | Console IP address |
-| `{volume}` | Master volume |
+| `{airplane_state}` | `on` or `off`, for Airplane Mode |
+| `{volume}` | System volume, `0` to `100` (the master volume up to v2.6.4) |
+| `{master_volume}` | Master volume, `0` to `150` |
 | `{backlight}` | Screen brightness |
 | `{ovl_version(<PATH>)}` | Version of any `.ovl` file |
 | `{crc32(<PATH>)}` | CRC32 of a file |
@@ -780,6 +833,7 @@ These draw button and icon glyphs in item names, footers, tables and notificatio
 | `{UP_ARROW}` `{DOWN_ARROW}` `{LEFT_ARROW}` `{RIGHT_ARROW}` | Arrows |
 | `{RIGHT_UP_ARROW}` `{RIGHT_DOWN_ARROW}` `{LEFT_UP_ARROW}` `{LEFT_DOWN_ARROW}` | Diagonal arrows |
 | `{REFRESH_SYMBOL}` `{WARNING_SYMBOL}` `{INFO_SYMBOL}` | Icons |
+| `{VOLUME}` `{BRIGHTNESS}` | Speaker and sun icons, for track bar `;icon=` (new in v2.6.5) |
 | `{DIVIDER_SYMBOL}` | The divider used between name parts |
 
 ---
@@ -794,6 +848,8 @@ These draw button and icon glyphs in item names, footers, tables and notificatio
 | `home-press`, `home-hold` | Added after v2.4.1, removed in v2.6.0 (replaced by the `Home Shortcut` setting). They no longer press HOME. |
 | `;state=` | `;device_state=` (see the Package Reference) |
 | `;mode=hold` | Use `;hold=true` |
+| `volume <0-150>` (master volume) | `master_volume <0-150>`. From v2.6.5, `volume` sets the system volume, `0` to `100`. |
+| `{volume}` (master volume) | `{master_volume}`. From v2.6.5, `{volume}` reads the system volume. |
 
 ---
 
